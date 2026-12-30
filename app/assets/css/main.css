@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest';
+
+@theme {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --color-ink: #0b1a3b;
+  --color-blue: #2354ff;
+  --color-deep: #1a41d1;
+  --color-sky: #e4edff;
+  --color-light: #f1f4fa;
+  --color-line: #d9e1f0;
+  --color-mute: #51607f;
+  --color-org: #ff7a2f;
+  --color-peach: #ffe9db;
+  --color-clay: #7a4a2c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-ekranas: 0 30px 60px -24px rgb(20 50 140 / 0.35);
+}
+
+@layer base {
+  html { font-size: 17px; scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  @media (min-width: 64rem) { html { font-size: 18px; } }
+  body { background: #fff; color: var(--color-ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  a, button, input { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: 8px; }
+  :root { caret-color: var(--color-blue); scrollbar-color: #a9b8d8 transparent; }
+  ::selection { background: var(--color-blue); color: #fff; }
+}
+
+@utility wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+@utility didelis { font-size: clamp(2.6rem, 6.2vw, 4.7rem); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700; }
+@utility antraste { font-size: clamp(2rem, 4.3vw, 3.25rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+@utility ivadas { font-size: clamp(1.06rem, 1.5vw, 1.2rem); color: var(--color-mute); max-width: 38rem; }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.7rem 1.45rem;
+  border-radius: 99px; background: var(--color-blue); color: #fff; font-weight: 600; white-space: nowrap;
+  transition: transform 160ms var(--ease-out), background-color 160ms;
+  &:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { &:hover { background: var(--color-deep); } }
+  &:disabled { opacity: 0.4; cursor: default; }
+}
+@utility btn-balta {
+  background: #fff; color: var(--color-ink);
+  @media (hover: hover) and (pointer: fine) { &:hover { background: var(--color-sky); } }
+}
+@utility nuoroda {
+  font-weight: 600; color: var(--color-blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 160ms;
+  @media (hover: hover) and (pointer: fine) { &:hover { text-decoration-color: currentColor; } }
+}
+@utility ieska {
+  width: 100%; min-height: 3.4rem; padding: 0.8rem 1.4rem 0.8rem 3.4rem; border-radius: 99px; background: var(--color-light); font-weight: 500;
+  transition: background-color 160ms, box-shadow 160ms;
+  &::placeholder { color: var(--color-mute); }
+  &:focus { outline: 0; background: #fff; box-shadow: 0 0 0 3px var(--color-blue); }
+}
+
+/* Perėjimas tarp puslapių */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
+/* Pradžios sluoksniai: atsidarius puslapiui išsiskiria, slenkant – atsigula */
+.sluoksniai { perspective: 2600px; perspective-origin: 40% 20%; }
+.sluoksniai-stovas { transform-style: preserve-3d; transform: rotateX(54deg) rotateZ(-34deg); }
+.sluoksniai-pokrypis { transform-style: preserve-3d; transition: transform 500ms var(--ease-out); }
+.sluoksnis { transform: translateZ(var(--z)); animation: pakilti 1100ms var(--ease-out) var(--kada, 0ms) backwards; }
+@keyframes pakilti { from { transform: translateZ(0); opacity: 0; } 35% { opacity: 1; } }
+@supports (animation-timeline: scroll()) {
+  .sluoksniai-stovas { animation: atsigulti linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+  @keyframes atsigulti { to { transform: translateY(-60px) rotateX(38deg) rotateZ(-20deg) scale(1.06); } }
+}
+
+/* Instrukcijų žyma */
+.zyma { animation: zyma 420ms var(--ease-out) 380ms backwards; }
+.zyma-banga { opacity: 0; animation: banga 1500ms var(--ease-out) 800ms 2 backwards; }
+@keyframes zyma { from { opacity: 0; transform: scale(1.25); } }
+@keyframes banga { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.9); } }
+
+dialog.didinimas { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), overlay 220ms allow-discrete, display 220ms allow-discrete; opacity: 0; transform: scale(0.97); }
+dialog.didinimas[open] { opacity: 1; transform: none; }
+@starting-style { dialog.didinimas[open] { opacity: 0; transform: scale(0.97); } }
+dialog.didinimas::backdrop { background: rgb(11 26 59 / 0.86); }
+
+[popover].meniu { transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete; opacity: 0; transform: translateY(-8px) scale(0.98); transform-origin: top right; }
+[popover].meniu:popover-open { opacity: 1; transform: none; }
+@starting-style { [popover].meniu:popover-open { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sluoksnis { animation: none; }
+  .sluoksniai-stovas { animation: none; }
+  .kamera, .zymeklis, .sluoksniai-pokrypis { transition: none !important; }
+  .zyma-banga { animation: none; opacity: 0; }
+  dialog.didinimas, [popover].meniu { transform: none; transition-property: opacity, overlay, display; }
+}
