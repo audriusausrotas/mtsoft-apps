@@ -49,7 +49,7 @@ const moku = [
           </div>
         </dl>
       </div>
-      <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3"><NuxtLink to="/projektai" class="nuoroda">Mano projektai</NuxtLink><a :href="as.linkedin" class="nuoroda">LinkedIn</a></p>
+      <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3"><NuxtLink to="/projektai" class="nuoroda">Mano projektai</NuxtLink><a :href="as.linkedin" target="_blank" rel="noopener" class="nuoroda">LinkedIn</a></p>
     </section>
   </div>
 </template>
