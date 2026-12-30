@@ -7,8 +7,8 @@ import sharp from 'sharp'
 import { turkio } from './turkio.mjs'
 
 const WIDTHS = [640, 1280]
-// Spalvų pasirinkimo langas (jame pažymėta „Mėlyna“) ir kiti tinklapiai rodomi tokie, kokie yra; „t-“ – jau turkio
-const NEDAZYTI = /^(i-isvaizda-|imone-4$|lemara$|t-)/
+// Spalvų pasirinkimo langas (jame pažymėta „Mėlyna“) ir įmonių tinklapiai („s-“) rodomi tokie, kokie yra; „t-“ – jau turkio
+const NEDAZYTI = /^(i-isvaizda-|imone-4$|lemara$|s-|t-)/
 const zymos = existsSync('images-src/zymos.json') ? JSON.parse(readFileSync('images-src/zymos.json', 'utf8')) : {}
 // Atidarytas langas užtamsintame puslapyje: jo vieta, kad kortelėse būtų galima rodyti tik jį. Neužtamsintam – null
 const langoVieta = async (file) => {

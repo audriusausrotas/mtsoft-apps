@@ -2,57 +2,107 @@ export interface Projektas {
   id: string
   title: string
   kam: string
-  text: string[]
+  text: string
   faktai: string[]
   technologijos: string
   image?: string
   imageAlt?: string
-  nuorodos?: { title: string; url: string }[]
+  nuorodos?: { title: string; url: string; image?: string }[]
 }
 
-// Klientų sistemos be įmonių pavadinimų: juos įrašyti tik gavus sutikimą
+// Kiekvienas aprašomas vienodai: kam skirta, ką daro ir kuo išsiskiria, trys faktai, technologijos
 export const projektai: Projektas[] = [
   {
     id: 'platforma',
     title: 'Platforma',
-    kam: 'Verslo valdymo sistema gamybos ir montavimo įmonėms',
-    text: [
-      'Naujausias ir didžiausias mano darbas. Trijų įmonių sistemos buvo panašios, bet kiekviena – atskira programa, todėl tą patį pataisymą tekdavo daryti kelis kartus. Platforma jas sujungė: programa viena, o kiekviena įmonė turi savo duomenis, išvaizdą ir tik jai reikalingas dalis.',
-    ],
-    faktai: ['41 modulis: nuo užklausos iki garantinio rašto', 'Visos įmonės atnaujinamos iš vieno valdymo skydo', 'Kopijos kasnakt, atkūrimas tikrinamas automatiškai'],
+    kam: 'Gamybos ir montavimo įmonėms',
+    text: 'Projektai, sąmatos, dokumentai, grafikas, gamyba ir montavimas – vienoje sistemoje. Kiekviena įmonė turi savo duomenis, išvaizdą ir tik jai reikalingus modulius. Visas sistemas prižiūriu iš vieno valdymo skydo ir iškart matau, ar viskas veikia.',
+    faktai: ['41 modulis: nuo užklausos iki garantinio rašto', 'Savas adresas, logotipas ir spalvos', 'Serveriu, atnaujinimais ir kopijomis rūpinuosi aš'],
     technologijos: 'Go, PostgreSQL, Vue, TypeScript, Tailwind CSS',
-    image: 'm-projektas',
-    imageAlt: 'Projekto langas Platformoje',
+    image: 'skydas',
+    imageAlt: 'Valdymo skydas: šešių įmonių sistemos ir jų būsena',
     nuorodos: [{ title: 'Plačiau apie Platformą', url: '/platforma' }],
   },
   {
-    id: 'gamybos-sistema',
-    title: 'Sistema tvorų gamybos įmonei',
-    kam: 'Biurui, gamybai ir montavimo brigadoms',
-    text: [
-      'Pirmoji didelė sistema. Sukūriau ją įmonei, kurioje pats ja naudojuosi, todėl kiekvieną dieną matau, kas joje patogu, o kas ne. Iš jos išaugo Platforma.',
-    ],
-    faktai: ['Anksčiau per dieną – apie 5 sąmatos, dabar 5 sąmatos per 10 minučių', 'Pirmą kartą įmonėje atsirado gamybos rodikliai: našumas, prastovos, brokas', 'Daugiau nei 300 serverio užklausų tipų, automatiniai testai'],
+    id: 'mtsoft',
+    title: 'MTSoft',
+    kam: 'Tvorų gamybos ir montavimo įmonei',
+    text: 'Pirmoji mano sistema, iš kurios išaugo Platforma. Apima visą kelią: sąmatą, pasiūlymą klientui, gamybą, sandėlį ir montavimo grafiką. Kasdien dirbu su ja pats, todėl nepatogumus pastebiu pirmas.',
+    faktai: ['Gamybos darbuotojai prie staklių pažymi, kas pagaminta', 'Gamybos rodikliai: našumas, prastovos, brokas', 'Tvorų užsakymus priima ir iš kitų įmonių sistemų'],
     technologijos: 'Nuxt, Express, TypeScript, MongoDB, Socket.io',
-    image: 'm-projektai',
-    imageAlt: 'Projektų sąrašas pagal būseną',
+    image: 'gamyba-mtsoft',
+    imageAlt: 'Tvoros gamyba: kiek išpjauta ir pagaminta',
   },
   {
-    id: 'pardavimu-agentas',
+    id: 'svsoft',
+    title: 'SVSoft',
+    kam: 'Skardinimo ir tvorų montavimo įmonei',
+    text: 'Sąmatos, pasiūlymai, medžiagų užsakymai ir montavimo grafikas. Išsiskiria tuo, kad tvoros gamintojui užsakomos tiesiai iš projekto: užsakymas su brėžiniais atsiranda MTSoft sistemoje, o jo būsena grįžta atgal.',
+    faktai: ['Užsakymų nebereikia perrašyti ir siųsti laiškais', 'Skardos lankstiniai braižomi pačioje sistemoje', 'Klientas pasiūlymą patvirtina internetu'],
+    technologijos: 'Nuxt, Express, TypeScript, MongoDB, Socket.io',
+    image: 'i-tvoru-uzsakymas-9',
+    imageAlt: 'Tvoros užsakymas gamintojui ir jo būsena',
+  },
+  {
+    id: 'vartumita',
+    title: 'Vartumita',
+    kam: 'Vartų, tvorų ir automatikos įmonei',
+    text: 'Pirmoji įmonė, perėjusi į Platformą. Visas projektas valdomas viename lange: sąmata, sutartis, avansas, medžiagos, montavimas, sąskaita ir garantija. Išsiskiria vartų skaičiuokle ir brėžiniais iš tų pačių matmenų.',
+    faktai: ['Dokumentai sudaromi ir išsiunčiami iš projekto', 'Vartų brėžinys su pjaustymo sąrašu gamybai', 'Įmonės tinklapis redaguojamas toje pačioje sistemoje'],
+    technologijos: 'Platforma: Go, PostgreSQL, Vue, TypeScript',
+    image: 'i-avansas-4',
+    imageAlt: 'Projekto langas: klientas, dokumentai ir veiksmai',
+  },
+  {
+    id: 'statometa',
+    title: 'Statometa',
+    kam: 'Tvorų, vartų ir stoginių įmonei',
+    text: 'Pavyzdys, kad sistema gali būti ir maža: įjungti tik projektai, failai ir vartų brėžiniai. Įvedus matmenis, sistema nubraižo vartus ir paruošia lapą gamybai.',
+    faktai: ['Vaizdai, matmenys ir pjaustymo sąrašas viename lape', 'Brėžinį galima atsisiųsti PDF ir DXF', 'Kitus modulius galima įjungti bet kada'],
+    technologijos: 'Platforma: Go, PostgreSQL, Vue, TypeScript',
+    image: 'vartai-5',
+    imageAlt: 'Stumdomų vartų brėžinio lapas su pjaustymo sąrašu',
+  },
+  {
+    id: 'dirbtinis-intelektas',
     title: 'Dirbtinio intelekto pardavėjas',
-    kam: 'Atsako į užklausas iš šešių vietų',
-    text: [
-      '„Facebook“ formos, komentarai, „Messenger“, el. paštas, tinklapio pokalbis ir skaičiuoklė suplaukia į vieną srautą. Agentas išsiaiškina, ko žmogui reikia, apskaičiuoja kainą tikra įmonės skaičiuokle ir pateikia pasiūlymą. Skundus ir didelius užsakymus perduoda žmogui.',
+    kam: 'Įmonėms, kurios gauna daug užklausų',
+    text: 'Užklausos iš „Facebook“, el. pašto ir tinklapio suplaukia į vieną vietą. Pardavėjas išsiaiškina, ko žmogui reikia, ir kainą paskaičiuoja tikra įmonės skaičiuokle. Skundus ir didelius užsakymus perduoda žmogui.',
+    faktai: ['Paruoštą atsakymą galima patikrinti prieš siunčiant', 'Tą patį klientą atpažįsta, nors jis rašo iš kitos vietos', 'Žinios ir taisyklės – kiekvienai įmonei savos'],
+    technologijos: 'Claude API, OpenAI API, Meta API, Google Drive API',
+    image: 'di-juodrastis',
+    imageAlt: 'Kliento užklausa ir dirbtinio intelekto paruoštas atsakymas su kaina',
+  },
+  {
+    id: 'tinklapiai',
+    title: 'Įmonių tinklapiai',
+    kam: 'Gamybos ir paslaugų įmonėms',
+    text: 'Kiekvienas – su savo dizainu ir pritaikytas telefonui. Naujausių tinklapių tekstus, nuotraukas ir straipsnius įmonė keičia pati, toje pačioje Platformoje.',
+    faktai: ['Pakeitimai matomi prieš juos paskelbiant', 'Kelios kalbos, kai jų reikia', 'Privatumo politika ir slapukų sutikimas'],
+    technologijos: 'Nuxt, Tailwind CSS; ankstesni – Next.js, Prismic',
+    nuorodos: [
+      { title: 'modernitvora.lt', url: 'https://modernitvora.lt', image: 's-modernitvora' },
+      { title: 'vartumita.lt', url: 'https://vartumita.lt', image: 's-vartumita' },
+      { title: 'lemara.lt', url: 'https://lemara.lt', image: 'lemara' },
+      { title: 'prodtech.lt', url: 'https://www.prodtech.lt', image: 's-prodtech' },
     ],
-    faktai: ['5–20 užklausų per dieną, sezono piko metu – iki 100', 'Tą patį klientą atpažįsta, nors jis rašo iš kitos vietos', 'Kas savaitę paruošia „Facebook“ įrašą su nuotraukomis ir tekstu'],
-    technologijos: 'Claude API, OpenAI API, Meta API, Google Drive API, Playwright',
+  },
+  {
+    id: 'saule',
+    title: 'Saulės elektrinių skaičiuoklė',
+    kam: 'Saulės elektrinių pardavėjams',
+    text: 'Pagal metinį suvartojimą parenkama įranga, paskaičiuojami darbai ir kaina, o klientui paruošiamas tvarkingas pasiūlymas. Pradžioje buvo atskira programa, dabar – Platformos modulis.',
+    faktai: ['Įranga parenkama pagal kliento suvartojimą', 'Pasiūlymas klientui – PDF', 'Veikia kartu su projektais ir dokumentais'],
+    technologijos: 'Go, PostgreSQL, Vue; ankstesnė – Nuxt, MongoDB',
+    image: 'saule-3',
+    imageAlt: 'Saulės elektrinės skaičiavimas pagal metinį suvartojimą',
   },
   {
     id: 'programele',
     title: 'Programėlė matuotojams ir brigadoms',
-    kam: '„Android“ telefonui',
-    text: ['Lazerinis matuoklis prijungiamas per „Bluetooth“. Išmatavote – skaičius jau sąmatoje. Dingus ryšiui, matavimai lieka telefone.'],
-    faktai: ['Matavimai objekte iškart patenka į sąmatą', 'Užraktas piršto atspaudu', 'Nauja versija pasiūloma pačioje programėlėje'],
+    kam: 'Darbui objekte su „Android“ telefonu',
+    text: 'Lazerinis matuoklis prijungiamas per „Bluetooth“: išmatavote, ir skaičius jau sąmatoje. Dingus ryšiui, matavimai lieka telefone.',
+    faktai: ['Matavimų nereikia perrašinėti iš lapelio', 'Užraktas piršto atspaudu', 'Nauja versija pasiūloma pačioje programėlėje'],
     technologijos: 'Capacitor, Vue, Bluetooth LE',
     image: 'lazeris-2',
     imageAlt: 'Lazerio matavimai telefone',
@@ -60,43 +110,9 @@ export const projektai: Projektas[] = [
   {
     id: 'katilas',
     title: 'Namų šildymo valdymas',
-    kam: 'Mano paties „Viessmann“ katilui',
-    text: ['Savas serveris valdo katilą, vožtuvus ir siurblį, o telefone matyti temperatūros, grafikai ir statistika.'],
-    faktai: ['Kambarių termostatai ir savaitės grafikai', 'Legionelių ciklas ir įspėjimai apie gedimus', 'Naujas serveris patikrintas su atsitiktinių parų scenarijais: sprendimai turi sutapti su senojo'],
+    kam: 'Mano paties namams',
+    text: 'Savas serveris valdo „Viessmann“ katilą, vožtuvus ir siurblį, o telefone matyti temperatūros, grafikai ir statistika.',
+    faktai: ['Kambarių termostatai ir savaitės grafikai', 'Įspėjimai apie gedimus', 'Legionelių prevencijos ciklas'],
     technologijos: 'Go, PostgreSQL, Capacitor, Viessmann API, Shelly',
-  },
-  {
-    id: 'metalo-imones',
-    title: 'Sistemos vartų ir skardinimo įmonėms',
-    kam: 'Dvi įmonės, kurių užsakymai keliauja į trečią',
-    text: ['Sąmatos, pasiūlymai ir užsakymai dviem metalo gaminių įmonėms. Užsakymas su brėžiniais ir failais iš jų sistemos automatiškai atsiranda tvorų gamintojo sistemoje, o būsena grįžta atgal.'],
-    faktai: ['Brėžinių ir failų persiųsti laiškais nebereikia', 'Viena įmonė jau dirba Platformoje'],
-    technologijos: 'Nuxt, Express, MongoDB; dabar – Platforma',
-    image: 'vartai-2',
-    imageAlt: 'Stumdomų vartų brėžinys su matmenimis',
-  },
-  {
-    id: 'saule',
-    title: 'Saulės elektrinių sąmatos',
-    kam: 'Skaičiavimai ir komerciniai pasiūlymai',
-    text: ['Skaičiuoklė saulės elektrinių pardavėjams: įranga, darbai, kaina ir tvarkingas PDF pasiūlymas klientui.'],
-    faktai: ['Saulės elektrinių skaičiuoklė yra ir Platformoje'],
-    technologijos: 'Nuxt, Express, MongoDB, PDF',
-    image: 'saule-3',
-    imageAlt: 'Saulės elektrinės skaičiavimas pagal metinį suvartojimą',
-  },
-  {
-    id: 'tinklapiai',
-    title: 'Įmonių tinklapiai',
-    kam: 'Turinį keičia pačios įmonės',
-    text: ['Greiti tinklapiai su savo dizainu, keliomis kalbomis ir redaktoriumi. Naujausi redaguojami toje pačioje Platformoje.'],
-    faktai: ['Žemėlapis ir statistika – tik lankytojui sutikus', 'Veikia ir tada, kai redaktoriaus serveris neatsako'],
-    technologijos: 'Nuxt, Tailwind CSS; ankstesni – Next.js, Prismic',
-    image: 'lemara',
-    imageAlt: 'CNC detalių gamybos įmonės tinklapio pradžia',
-    nuorodos: [
-      { title: 'lemara.lt', url: 'https://lemara.lt' },
-      { title: 'prodtech.lt', url: 'https://www.prodtech.lt' },
-    ],
   },
 ]
