@@ -6,7 +6,8 @@ const eiga = [
   { title: 'Išklausau', text: 'Papasakojate, kaip užsakymas juda dabar: kas ką rašo, kur perrašinėja, ko laukia.' },
   { title: 'Parodau', text: 'Pamatote sistemą su pavyzdžiu iš jūsų darbo, o ne skaidres.' },
   { title: 'Pritaikau', text: 'Įjungiu tik reikalingus modulius, sudedu jūsų rekvizitus ir spalvą. Ko trūksta, suprogramuoju.' },
-  { title: 'Prižiūriu', text: 'Kopijos daromos kasnakt, o jų atkūrimas tikrinamas automatiškai. Patobulinimai pasiekia visas įmones.' },
+  { title: 'Prižiūriu', text: 'Visa priežiūra – mano: rūpinuosi privačiu VPS serveriu, diegiu atnaujinimus, atnaujinu projekto paketus ir darau atsargines kopijas. Jums lieka tik dirbti.' },
+  { title: 'Saugau duomenis', text: 'Pagal BDAR esu jūsų duomenų tvarkytojas: atsakau už jų saugumą serveryje ir naudoju juos tik jūsų sistemai.' },
 ]
 const moku = [
   { title: 'Kasdien', text: 'TypeScript, Vue, Nuxt, Go, PostgreSQL, Node.js, Tailwind CSS' },
