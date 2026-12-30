@@ -66,7 +66,7 @@ const kiekis = moduliai.filter((item) => !item.visada && item.id !== 'programele
         </div>
         <ul class="grid gap-4 md:grid-cols-2">
           <li v-for="(item, n) in grupe.items" :id="`modulis-${item.id}`" :key="item.id" :class="plati(grupe, n) ? 'md:col-span-2' : ''">
-            <NuxtLink :to="`/platforma/${item.id}`" :class="['group flex h-full flex-col overflow-hidden rounded-[28px] transition-colors duration-200', vaizdas(grupe, n) ? 'bg-sky md:grid md:grid-cols-[1.15fr_1fr]' : 'bg-light hover:bg-sky']">
+            <NuxtLink :to="`/inosoft/${item.id}`" :class="['group flex h-full flex-col overflow-hidden rounded-[28px] transition-colors duration-200', vaizdas(grupe, n) ? 'bg-sky md:grid md:grid-cols-[1.15fr_1fr]' : 'bg-light hover:bg-sky']">
               <div class="p-7 sm:p-8">
                 <h4 class="flex items-start justify-between gap-4 text-2xl leading-tight font-semibold tracking-tight transition-colors duration-200 group-hover:text-akcentas">
                   {{ item.title }}

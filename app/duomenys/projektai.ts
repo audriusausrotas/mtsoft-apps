@@ -14,7 +14,7 @@ export interface Projektas {
 // Kiekvienas aprašomas vienodai: kam skirta, ką daro ir kuo išsiskiria, faktai, technologijos
 export const projektai: Projektas[] = [
   {
-    id: 'platforma',
+    id: 'inosoft',
     title: 'InoSoft',
     kam: 'Gamybos ir montavimo įmonėms',
     text: 'Projektai, sąmatos, dokumentai, grafikas, gamyba ir montavimas – vienoje sistemoje. Kiekviena įmonė turi savo duomenis, išvaizdą ir tik jai reikalingus modulius. Visas sistemas prižiūriu iš vieno valdymo skydo ir iškart matau, ar viskas veikia.',
@@ -22,7 +22,7 @@ export const projektai: Projektas[] = [
     technologijos: 'Go, PostgreSQL, Vue, TypeScript, Tailwind CSS',
     image: 'skydas',
     imageAlt: 'Valdymo skydas: šešių įmonių sistemos ir jų būsena',
-    nuorodos: [{ title: 'Plačiau apie InoSoft', url: '/platforma' }],
+    nuorodos: [{ title: 'Plačiau apie InoSoft', url: '/inosoft' }],
   },
   {
     id: 'mtsoft',

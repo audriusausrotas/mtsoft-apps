@@ -26,7 +26,7 @@ const moku = [
           <p class="mt-6 max-w-md text-2xl leading-snug text-balance font-semibold tracking-tight">Mažiau rankinio darbo, mažiau klaidų ir didesnis darbuotojų produktyvumas.</p>
         </div>
         <div class="max-w-xl space-y-4 text-lg text-onsky">
-          <p>Pirmą įrankį susikūriau sau, kad palengvinčiau savo darbą. Jis išaugo į sistemą, o sistema – į visą platformą InoSoft.</p>
+          <p>Pirmą įrankį susikūriau sau, kad palengvinčiau savo darbą. Jis išaugo į sistemą, kuri dabar vadinasi InoSoft.</p>
           <p>Viską kuriu iš savo patirties, o ne iš nuogirdų. Pats kasdien dirbu su tuo, ką sukūriau, todėl matau, ko trūksta ir ką galima pagreitinti, supaprastinti ar patobulinti.</p>
         </div>
       </div>

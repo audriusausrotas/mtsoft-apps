@@ -18,10 +18,10 @@ export const etapai = [
     { img: 't-grafikas', title: 'Sudedate darbus į grafiką', text: 'Pasirenkate dieną ir brigadą. Darbas iš karto atsiranda jos telefone.' },
     { img: 'medziagos-2-langas', title: 'Užsakote medžiagas', text: 'Pažymite sąmatos eilutes ir spaudžiate „Užsakyti“. Laišką tiekėjui su kiekiais ir spalvomis parašo sistema.' },
     { img: 'vartai-5', title: 'Nubraižote vartus', text: 'Brėžinys paruošiamas pagal sąmatos matmenis, kartu su pjaustymo sąrašu gamybai.' },
-    { img: 'tvoros-2-langas', title: 'Perduodate į gamybą', text: 'Visi tarpai ir detalės nukeliauja iš sąmatos. Nieko nereikia perrašyti ar aiškinti telefonu.' },
+    { img: 'tvoros-2-langas', title: 'Perduodate į gamybą', text: 'Tarpai persikelia iš sąmatos, detalės išskaičiuojamos automatiškai. Pataisote pagal faktą objekte ir paleidžiate.' },
   ] },
   { id: 'gamyba', title: 'Gamyba ir montavimas', trumpai: 'Nuo staklių iki sumontuoto objekto', zingsniai: [
-    { img: 'cechas-4', title: 'Gamyba pagamina', text: 'Prie staklių pažymima, kiek išpjauta ir pagaminta. Biuras tai mato tuo pačiu metu.' },
+    { img: 'gamyba-eiga', title: 'Gamyba pagamina', text: 'Prie staklių pažymima, kiek išpjauta ir pagaminta. Biuras tai mato tuo pačiu metu.' },
     { img: 'sandelys-3', title: 'Medžiagos išvežamos', text: 'Vairuotojas mato, ką vežti ir kur, o pristatęs pažymi vienu paspaudimu.' },
     { img: 'i-montuotojas-2', title: 'Brigada vyksta į objektą', text: 'Telefone turi viską: adresą žemėlapyje, kliento numerį, medžiagas, darbus ir brėžinius.' },
     { img: 'montuotojas-3', title: 'Sumontuoja ir pažymi', text: 'Atliktus darbus ir nuotraukas iš objekto matote neskambindami.' },

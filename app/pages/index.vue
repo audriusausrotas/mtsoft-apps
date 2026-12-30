@@ -41,7 +41,7 @@ const pagrindiniai = [
           <p class="mt-6 max-w-md text-2xl leading-snug font-semibold tracking-tight">Mažiau darbo, mažiau klaidų ir daugiau laiko klientams.</p>
           <p class="mt-4 max-w-md text-lg text-onsky">Sąmatos, pasiūlymai, medžiagų užsakymai, gamyba ir darbų grafikai vienoje sistemoje. Tai, kas užimdavo valandas, padaroma vienu mygtuko paspaudimu.</p>
           <p class="mt-8 flex flex-wrap gap-3">
-            <NuxtLink to="/platforma" class="btn">Pamatyti InoSoft</NuxtLink>
+            <NuxtLink to="/inosoft" class="btn">Pamatyti InoSoft</NuxtLink>
             <a href="#kontaktai" class="btn btn-balta">Susisiekti</a>
           </p>
         </div>
@@ -54,21 +54,21 @@ const pagrindiniai = [
       <p class="ivadas mt-5">Sąmatą, pasiūlymą, užsakymą ar brėžinį parengiate per akimirką, be perrašinėjimo iš vienos vietos į kitą.</p>
 
       <div class="mt-12 grid gap-5 lg:grid-cols-12">
-        <NuxtLink to="/platforma/calculator" class="group flex flex-col overflow-hidden rounded-[28px] bg-ink p-7 pr-0 pb-0 text-white sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-7">
+        <NuxtLink to="/inosoft/calculator" class="group flex flex-col overflow-hidden rounded-[28px] bg-ink p-7 pr-0 pb-0 text-white sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-7">
           <h3 class="pr-6 text-3xl leading-tight font-semibold tracking-tight">Sąmata per kelias sekundes</h3>
           <p class="mt-3 mb-8 max-w-lg pr-7 text-onink">Įvedate matmenis ir spaudžiate „Skaičiuoti sąmatą“: medžiagos, darbai, savikaina ir pelnas jau suskaičiuoti. Sąmatą galite bet kada redaguoti arba nukopijuoti panašiam užsakymui.</p>
           <div class="mt-auto h-72 overflow-hidden rounded-tl-2xl bg-white shadow-ekranas sm:h-[24rem]">
             <Nuotrauka name="samata-sarasas" alt="Sąmatos medžiagų sąrašas su kiekiais, kainomis ir savikaina" sizes="(min-width: 1024px) 860px, 190vw" class="h-auto w-[190%] max-w-none transition-transform duration-300 ease-out sm:w-[128%] lg:w-[150%] xl:w-[128%] [@media(hover:hover)]:group-hover:-translate-y-[2%]" />
           </div>
         </NuxtLink>
-        <NuxtLink to="/platforma/offers" class="group flex flex-col overflow-hidden rounded-[28px] bg-peach p-7 pb-0 sm:p-10 sm:pb-0 lg:col-span-5">
+        <NuxtLink to="/inosoft/offers" class="group flex flex-col overflow-hidden rounded-[28px] bg-peach p-7 pb-0 sm:p-10 sm:pb-0 lg:col-span-5">
           <h3 class="text-3xl leading-tight font-semibold tracking-tight">Pasiūlymas klientui vienu mygtuku</h3>
           <p class="mt-3 mb-8 max-w-sm text-clay">Klientas gauna nuorodą, peržiūri pasiūlymą ir iš karto jį patvirtina.</p>
           <div class="mx-auto mt-auto h-80 w-60 overflow-hidden rounded-t-[2.2rem] border-8 border-b-0 border-ink bg-white transition-transform duration-300 ease-out sm:h-[24rem] [@media(hover:hover)]:group-hover:-translate-y-1.5">
             <Nuotrauka name="klientas-2" alt="Pasiūlymas klientui su mygtuku „Patvirtinti pasiūlymą“" sizes="240px" class="h-auto w-full" />
           </div>
         </NuxtLink>
-        <NuxtLink to="/platforma/schedule" class="group grid overflow-hidden rounded-[28px] bg-light p-7 pr-0 pb-0 sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-12 lg:grid-cols-[1fr_2fr] lg:gap-10">
+        <NuxtLink to="/inosoft/schedule" class="group grid overflow-hidden rounded-[28px] bg-light p-7 pr-0 pb-0 sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-12 lg:grid-cols-[1fr_2fr] lg:gap-10">
           <div class="pr-7 pb-8 lg:self-center lg:pr-0 lg:pb-10">
             <h3 class="text-3xl leading-tight font-semibold tracking-tight">Aiškus grafikas kiekvienam darbuotojui</h3>
             <p class="mt-3 max-w-md text-mute">Darbus brigadoms ir gamybai sudėliojate viename lange. Kiekvienas darbuotojas prisijungia prie savo paskyros ir mato jam skirtus darbus.</p>
@@ -82,21 +82,21 @@ const pagrindiniai = [
             </div>
           </div>
         </NuxtLink>
-        <NuxtLink to="/platforma/fenceproduction" class="group flex flex-col overflow-hidden rounded-[28px] bg-peach p-7 pr-0 pb-0 sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-7">
+        <NuxtLink to="/inosoft/fenceproduction" class="group flex flex-col overflow-hidden rounded-[28px] bg-peach p-7 pr-0 pb-0 sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-7">
           <h3 class="pr-6 text-3xl leading-tight font-semibold tracking-tight">Gamyba matoma realiu laiku</h3>
           <p class="mt-3 mb-8 max-w-lg pr-7 text-clay">Gamybos darbuotojai pažymi, ką padarė, o jūs iš karto matote, kas pagaminta ir kiek dar liko. Skambinti ir klausinėti nebereikia.</p>
           <div class="mt-auto h-64 overflow-hidden rounded-tl-2xl bg-white shadow-ekranas sm:h-80">
             <Nuotrauka name="gamyba-sarasas" alt="Gamybos lapas: kiek išpjauta, pagaminta ir kiek liko" sizes="(min-width: 1024px) 900px, 230vw" class="h-auto w-[240%] max-w-none transition-transform duration-300 ease-out sm:w-[135%] lg:w-[180%] xl:w-[135%] [@media(hover:hover)]:group-hover:-translate-y-[2%]" />
           </div>
         </NuxtLink>
-        <NuxtLink to="/platforma/orders" class="group flex flex-col overflow-hidden rounded-[28px] bg-ink p-7 pb-0 text-white sm:p-10 sm:pb-0 lg:col-span-5">
+        <NuxtLink to="/inosoft/orders" class="group flex flex-col overflow-hidden rounded-[28px] bg-ink p-7 pb-0 text-white sm:p-10 sm:pb-0 lg:col-span-5">
           <h3 class="text-3xl leading-tight font-semibold tracking-tight">Medžiagos užsakomos tiesiai iš sąmatos</h3>
           <p class="mt-3 mb-8 max-w-sm text-onink">Pažymite, ko reikia, ir spaudžiate „Užsakyti“. Laišką tiekėjui su kiekiais ir spalvomis parengia sistema.</p>
           <div class="mt-auto h-60 overflow-hidden rounded-t-2xl bg-white shadow-ekranas sm:h-72">
             <Nuotrauka name="medziagos-2-langas" alt="Medžiagų užsakymo langas su pažymėtomis sąmatos eilutėmis" sizes="(min-width: 1024px) 460px, 100vw" class="h-auto w-full transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:-translate-y-[2%]" />
           </div>
         </NuxtLink>
-        <NuxtLink to="/platforma/gatedrawings" class="group grid overflow-hidden rounded-[28px] bg-light p-7 pr-0 pb-0 sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-12 lg:grid-cols-[1fr_2fr] lg:gap-10">
+        <NuxtLink to="/inosoft/gatedrawings" class="group grid overflow-hidden rounded-[28px] bg-light p-7 pr-0 pb-0 sm:p-10 sm:pr-0 sm:pb-0 lg:col-span-12 lg:grid-cols-[1fr_2fr] lg:gap-10">
           <div class="pr-7 pb-8 lg:self-center lg:pr-0 lg:pb-10">
             <h3 class="text-3xl leading-tight font-semibold tracking-tight">Vartų brėžinys vienu mygtuku</h3>
             <p class="mt-3 max-w-md text-mute">Matmenys paimami iš sąmatos. Iš karto gaunate brėžinį su pjaustymo sąrašu, PDF ir DXF failus.</p>
@@ -148,11 +148,11 @@ const pagrindiniai = [
           <h2 class="antraste">Universali modulinė sistema</h2>
           <p class="ivadas mt-5">Įjungiate tik tuos modulius, kurių reikia jūsų įmonei. Įmonei augant, sistema auga kartu: naujas modulis įjungiamas nieko neperdiegiant.</p>
         </div>
-        <NuxtLink to="/platforma#moduliai" class="btn">Visi moduliai</NuxtLink>
+        <NuxtLink to="/inosoft#moduliai" class="btn">Visi moduliai</NuxtLink>
       </div>
       <ul class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="item in pagrindiniai" :key="item.title" class="border-t border-line">
-          <NuxtLink :to="`/platforma/${item.id}`" class="group block py-5">
+          <NuxtLink :to="`/inosoft/${item.id}`" class="group block py-5">
             <span class="block text-xl font-semibold tracking-tight transition-colors duration-200 group-hover:text-akcentas">{{ item.title }}</span>
             <span class="mt-0.5 block text-mute">{{ item.text }}</span>
           </NuxtLink>

@@ -15,6 +15,9 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    // Senas adresas
+    '/platforma': { redirect: { to: '/inosoft', statusCode: 301 } },
+    '/platforma/**': { redirect: { to: '/inosoft/**', statusCode: 301 } },
     '/img/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
   },
 })

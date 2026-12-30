@@ -20,7 +20,7 @@ const kiti = grupe.ids.filter((kitas) => kitas !== id).map((kitas) => modulis(ki
     <header class="bg-[linear-gradient(var(--color-sky),var(--color-mist))] pt-28 sm:pt-32">
       <div :class="['wrap', telefonas ? 'grid grid-cols-[minmax(0,1fr)] items-end gap-x-14 lg:grid-cols-[1.4fr_1fr]' : '']">
         <div class="pb-14">
-          <NuxtLink to="/platforma#moduliai" class="nuoroda">Visi moduliai</NuxtLink>
+          <NuxtLink to="/inosoft#moduliai" class="nuoroda">Visi moduliai</NuxtLink>
           <h1 class="antraste mt-6 max-w-3xl sm:text-6xl">{{ item.title }}</h1>
           <p class="mt-5 max-w-2xl text-xl font-medium">{{ item.trumpai }}</p>
           <p class="mt-3 max-w-2xl text-lg text-onsky">{{ item.kam }}</p>
@@ -59,7 +59,7 @@ const kiti = grupe.ids.filter((kitas) => kitas !== id).map((kitas) => modulis(ki
         </section>
         <section v-if="reikia.length">
           <h2 class="text-xl font-semibold">Veikia kartu su</h2>
-          <ul class="mt-3 space-y-2"><li v-for="kitas in reikia" :key="kitas.id"><NuxtLink :to="`/platforma/${kitas.id}`" class="nuoroda">{{ kitas.title }}</NuxtLink></li></ul>
+          <ul class="mt-3 space-y-2"><li v-for="kitas in reikia" :key="kitas.id"><NuxtLink :to="`/inosoft/${kitas.id}`" class="nuoroda">{{ kitas.title }}</NuxtLink></li></ul>
         </section>
       </div>
 
@@ -70,7 +70,7 @@ const kiti = grupe.ids.filter((kitas) => kitas !== id).map((kitas) => modulis(ki
 
       <nav v-if="kiti.length" class="mt-24" aria-label="Kiti šios grupės moduliai">
         <h2 class="text-2xl font-semibold tracking-tight">{{ grupe.title }}: kiti moduliai</h2>
-        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-xl font-semibold tracking-tight"><li v-for="kitas in kiti" :key="kitas.id"><NuxtLink :to="`/platforma/${kitas.id}`" class="text-mute transition-colors hover:text-akcentas">{{ kitas.title }}</NuxtLink></li></ul>
+        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-xl font-semibold tracking-tight"><li v-for="kitas in kiti" :key="kitas.id"><NuxtLink :to="`/inosoft/${kitas.id}`" class="text-mute transition-colors hover:text-akcentas">{{ kitas.title }}</NuxtLink></li></ul>
       </nav>
     </div>
   </article>

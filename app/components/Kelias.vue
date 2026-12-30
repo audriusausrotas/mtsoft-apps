@@ -23,12 +23,47 @@ const stebeti = () => {
   stebetojas = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && (n.value = Number((entry.target as HTMLElement).dataset.n))), { rootMargin: platu?.matches ? '-49% 0px -50% 0px' : '-64% 0px -35% 0px' })
   saknis.value?.querySelectorAll('[data-n]').forEach((item) => stebetojas?.observe(item))
 }
+// Pelės ratukas: vienas pasukimas – vienas žingsnis, kad nė vienas neprašoktų. Jutiklinis kilimėlis ir telefonas slenka įprastai.
+let tikslas = -1 // žingsnis, prie kurio dabar slenkama
+let kadras = 0
+const vieta = (i: number) => {
+  const { top, height } = saknis.value!.querySelector(`[data-n="${i}"]`)!.getBoundingClientRect()
+  return Math.round(scrollY + top + height / 2 - innerHeight * 0.495)
+}
+const slinkti = (i: number) => {
+  cancelAnimationFrame(kadras)
+  tikslas = i
+  const nuo = scrollY, iki = vieta(i), pradzia = performance.now(), trukme = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 420
+  const zingsnis = (dabar: number) => {
+    const t = Math.min(1, Math.max(0, (dabar - pradzia) / trukme))
+    scrollTo({ top: nuo + (iki - nuo) * (1 - (1 - t) ** 3), behavior: 'instant' })
+    if (t < 1) kadras = requestAnimationFrame(zingsnis)
+    else tikslas = -1
+  }
+  kadras = requestAnimationFrame(zingsnis)
+}
+const ratukas = (event: WheelEvent) => {
+  const dantukas = event.deltaMode === 1 || (Math.abs(event.deltaY) >= 40 && (event as WheelEvent & { wheelDeltaY: number }).wheelDeltaY % 120 === 0)
+  if (!platu?.matches || !dantukas || event.ctrlKey || event.shiftKey || !event.deltaY || !saknis.value || (event.target as Element).closest('dialog, aside')) return
+  const kryptis = Math.sign(event.deltaY), paskutinis = visi.length - 1
+  let kitas = tikslas + kryptis
+  if (tikslas < 0) {
+    const pirmo = vieta(0), galo = vieta(paskutinis), suolis = Math.max(300, Math.abs(event.deltaY))
+    if (scrollY < pirmo - 4) kitas = kryptis > 0 && scrollY + suolis >= pirmo ? 0 : -1
+    else if (scrollY > galo + 4) kitas = kryptis < 0 && scrollY - suolis <= galo ? paskutinis : -1
+    else kitas = n.value + kryptis
+  }
+  if (kitas < 0 || kitas > paskutinis) { cancelAnimationFrame(kadras); tikslas = -1; return }
+  event.preventDefault()
+  slinkti(kitas)
+}
 onMounted(() => {
+  addEventListener('wheel', ratukas, { passive: false })
   platu = matchMedia('(min-width: 64rem)')
   platu.addEventListener('change', stebeti)
   stebeti()
 })
-onBeforeUnmount(() => { stebetojas?.disconnect(); platu?.removeEventListener('change', stebeti) })
+onBeforeUnmount(() => { removeEventListener('wheel', ratukas); cancelAnimationFrame(kadras); stebetojas?.disconnect(); platu?.removeEventListener('change', stebeti) })
 </script>
 
 <template>

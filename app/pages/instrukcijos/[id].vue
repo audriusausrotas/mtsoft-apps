@@ -35,7 +35,7 @@ const kita = instrukcijos[index + 1]
           <h2 class="text-3xl leading-tight font-semibold tracking-tight">{{ item.moduliai.length > 1 ? 'Susiję moduliai' : 'Susijęs modulis' }}</h2>
           <ul class="mt-6 divide-y divide-line border-y border-line">
             <li v-for="kitas in item.moduliai" :key="kitas">
-              <NuxtLink :to="`/platforma/${kitas}`" class="group block py-4">
+              <NuxtLink :to="`/inosoft/${kitas}`" class="group block py-4">
                 <span class="block text-lg font-semibold transition-colors duration-200 group-hover:text-akcentas">{{ modulis(kitas)?.title }}</span>
                 <span class="mt-0.5 block text-mute">{{ modulis(kitas)?.trumpai }}</span>
               </NuxtLink>
