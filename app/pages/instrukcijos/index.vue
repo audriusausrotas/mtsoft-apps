@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { instrukcijos, instrukcijuGrupes } from '~/duomenys/instrukcijos'
 
-usePuslapis('Instrukcijos – kaip naudotis Platforma', 'Kur ką spausti: žingsniai su paveikslėliais biurui, cechui, sandėliui, montuotojams ir tinklapio redaktoriams.')
+usePuslapis('Instrukcijos – kaip naudotis Platforma', 'Kur ką spausti: žingsniai su paveikslėliais biurui, gamybai, sandėliui, montuotojams ir tinklapio redaktoriams.')
 const ieskoma = ref('')
 const grupes = computed(() =>
   instrukcijuGrupes
