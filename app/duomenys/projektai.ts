@@ -7,21 +7,22 @@ export interface Projektas {
   technologijos: string
   image?: string
   imageAlt?: string
+  telefonai?: { name: string; alt: string }[] // keli telefono langai greta
   nuorodos?: { title: string; url: string; image?: string }[]
 }
 
-// Kiekvienas aprašomas vienodai: kam skirta, ką daro ir kuo išsiskiria, trys faktai, technologijos
+// Kiekvienas aprašomas vienodai: kam skirta, ką daro ir kuo išsiskiria, faktai, technologijos
 export const projektai: Projektas[] = [
   {
     id: 'platforma',
-    title: 'Platforma',
+    title: 'InoSoft',
     kam: 'Gamybos ir montavimo įmonėms',
     text: 'Projektai, sąmatos, dokumentai, grafikas, gamyba ir montavimas – vienoje sistemoje. Kiekviena įmonė turi savo duomenis, išvaizdą ir tik jai reikalingus modulius. Visas sistemas prižiūriu iš vieno valdymo skydo ir iškart matau, ar viskas veikia.',
     faktai: ['41 modulis: nuo užklausos iki garantinio rašto', 'Savas adresas, logotipas ir spalvos', 'Serveriu, atnaujinimais ir kopijomis rūpinuosi aš'],
     technologijos: 'Go, PostgreSQL, Vue, TypeScript, Tailwind CSS',
     image: 'skydas',
     imageAlt: 'Valdymo skydas: šešių įmonių sistemos ir jų būsena',
-    nuorodos: [{ title: 'Plačiau apie Platformą', url: '/platforma' }],
+    nuorodos: [{ title: 'Plačiau apie InoSoft', url: '/platforma' }],
   },
   {
     id: 'mtsoft',
@@ -74,10 +75,20 @@ export const projektai: Projektas[] = [
     imageAlt: 'Kliento užklausa ir dirbtinio intelekto paruoštas atsakymas su kaina',
   },
   {
+    id: 'saule',
+    title: 'Saulės elektrinių skaičiuoklė',
+    kam: 'Saulės elektrinių pardavėjams',
+    text: 'Paskaičiuojama visa elektrinė: moduliai, inverteris, kaupiklis, tvirtinimo detalės, kabeliai ir visos kitos dedamosios dalys. Prie medžiagų pridedami darbai, ir iš karto matoma galutinė kaina, o klientui paruošiamas tvarkingas pasiūlymas.',
+    faktai: ['Galią nurodote patys arba ji parenkama pagal suvartojimą', 'Pasiūlymas klientui – PDF', 'Veikia kartu su projektais ir dokumentais'],
+    technologijos: 'Go, PostgreSQL, Vue, TypeScript',
+    image: 'saule-sarasas',
+    imageAlt: 'Saulės elektrinės sąmata: medžiagos ir darbai su kiekiais ir kainomis',
+  },
+  {
     id: 'tinklapiai',
     title: 'Įmonių tinklapiai',
     kam: 'Gamybos ir paslaugų įmonėms',
-    text: 'Kiekvienas – su savo dizainu ir pritaikytas telefonui. Naujausių tinklapių tekstus, nuotraukas ir straipsnius įmonė keičia pati, toje pačioje Platformoje.',
+    text: 'Kiekvienas – su savo dizainu ir pritaikytas telefonui. Naujausių tinklapių tekstus, nuotraukas ir straipsnius įmonė keičia pati, toje pačioje InoSoft sistemoje.',
     faktai: ['Pakeitimai matomi prieš juos paskelbiant', 'Kelios kalbos, kai jų reikia', 'Privatumo politika ir slapukų sutikimas'],
     technologijos: 'Nuxt, Tailwind CSS; ankstesni – Next.js, Prismic',
     nuorodos: [
@@ -86,16 +97,6 @@ export const projektai: Projektas[] = [
       { title: 'lemara.lt', url: 'https://lemara.lt', image: 'lemara' },
       { title: 'prodtech.lt', url: 'https://www.prodtech.lt', image: 's-prodtech' },
     ],
-  },
-  {
-    id: 'saule',
-    title: 'Saulės elektrinių skaičiuoklė',
-    kam: 'Saulės elektrinių pardavėjams',
-    text: 'Pagal metinį suvartojimą parenkama įranga, paskaičiuojami darbai ir kaina, o klientui paruošiamas tvarkingas pasiūlymas.',
-    faktai: ['Įranga parenkama pagal kliento suvartojimą', 'Pasiūlymas klientui – PDF', 'Veikia kartu su projektais ir dokumentais'],
-    technologijos: 'Go, PostgreSQL, Vue, TypeScript',
-    image: 'saule-3',
-    imageAlt: 'Saulės elektrinės skaičiavimas pagal metinį suvartojimą',
   },
   {
     id: 'programele',
@@ -111,8 +112,13 @@ export const projektai: Projektas[] = [
     id: 'katilas',
     title: 'Namų šildymo valdymas',
     kam: 'Mano paties namams',
-    text: 'Savas serveris valdo „Viessmann“ katilą, vožtuvus ir siurblį, o telefone matyti temperatūros, grafikai ir statistika.',
-    faktai: ['Kambarių termostatai ir savaitės grafikai', 'Įspėjimai apie gedimus', 'Legionelių prevencijos ciklas'],
+    text: 'Visas namų šildymas – vienoje programėlėje: „Viessmann“ katilas, karštas vanduo, grindų siurblys, kiekvieno aukšto termostatas ir vožtuvas. Kiekvienas aukštas turi savo savaitės grafiką, o šildymo temperatūra parenkama pagal kambarį ir orą lauke. Viską galima įjungti, išjungti ar pakeisti iš telefono.',
+    faktai: ['Savaitės grafikai šildymui ir karštam vandeniui', 'Dujų suvartojimas ir kaina: diena, savaitė, mėnuo, metai', 'Įspėjimai el. paštu apie gedimą ar per žemą slėgį', 'Kartą per savaitę vanduo pakaitinamas nuo legionelių'],
     technologijos: 'Go, PostgreSQL, Capacitor, Viessmann API, Shelly',
+    telefonai: [
+      { name: 't-sildymas-pradzia', alt: 'Šildymo ir karšto vandens būsena telefone' },
+      { name: 't-sildymas-kreives', alt: 'Šildymo kreivės: temperatūra pagal orą lauke' },
+      { name: 't-sildymas-dujos', alt: 'Dujų suvartojimas per savaitę ir kaina' },
+    ],
   },
 ]

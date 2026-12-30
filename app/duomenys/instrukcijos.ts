@@ -24,7 +24,7 @@ const adminNustatymai2: Zingsnis = { img: 'k-admin-nustatymai', title: 'Pirmą k
 const nustSutartys: Zingsnis = { img: 'k-nust-sutartys', title: 'Kairėje spauskite „Sutartys“' }
 const projektasAzuolu: Zingsnis = { img: 'k-projektas-azuolu', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' }
 const dokAzuolu: Zingsnis = { img: 'k-dok-azuolu', title: 'Projekte išskleiskite „Dokumentai“', text: 'Ši juosta yra po kliento ir projekto duomenimis. Paspauskite ją, ir atsivers visi projekto dokumentai.' }
-const meniuGrafikas: Zingsnis = { img: 'k-meniu-grafikas', title: 'Meniu viršuje spauskite „Grafikas“', text: 'Telefone tą patį matysite programėlės apačioje.' }
+const meniuGrafikas: Zingsnis = { img: 'k-meniu-grafikas', title: 'Meniu viršuje spauskite „Grafikas“', text: 'Telefone pirma paspauskite meniu ženklą viršuje dešinėje.' }
 const projektasSodai: Zingsnis = { img: 'k-projektas-sodai', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' }
 const kitaAtaskaitos: Zingsnis = { img: 'k-kita-ataskaitos', title: 'Atidarykite „Ataskaitos“', text: 'Meniu viršuje spauskite „Kita“, tada „Ataskaitos“.' }
 const adminTinklapis: Zingsnis = { img: 'k-admin-tinklapis', title: 'Atidarykite tinklapio redagavimą', text: 'Meniu viršuje spauskite „Admin“, tada „Tinklapis“.' }
@@ -238,7 +238,7 @@ export const instrukcijos: Instrukcija[] = [
   {
     id: 'klientas',
     title: 'Kaip klientas patvirtina arba atmeta pasiūlymą',
-    trumpai: 'Kliento akimis: atsidaro, peržiūri ir atsako telefone.',
+    trumpai: 'Kliento akimis: atsidaro, peržiūri ir atsako telefone ar kompiuteryje.',
     grupe: 'Projektas ir sąmata',
     moduliai: ['offers'],
     zingsniai: [
@@ -1053,7 +1053,7 @@ export const instrukcijos: Instrukcija[] = [
     moduliai: ['laser', 'calculator', 'programele'],
     zingsniai: [
       { img: 'k-tel-naujas', title: 'Projektų sąraše spauskite „Naujas projektas“', text: 'Sąrašas atsidaro prisijungus.' },
-      { img: 'lazeris-1', title: 'Tvoros skaičiuoklėje spauskite „Iš lazerio“', text: 'Telefono programėlėje čia pat prijungiamas „Bosch“ matuoklis per „Bluetooth“.' },
+      { img: 'lazeris-1', title: 'Tvoros skaičiuoklėje spauskite „Iš lazerio“', text: 'Jei jūsų įmonė turi savo telefono programėlę, čia pat per „Bluetooth“ prijungiamas „Bosch“ matuoklis.' },
       { img: 'lazeris-2', title: 'Matuokite ir rašykite trumpas komandas', text: '„p“ – priekis, „k“ – kairė, „ba.1.5“ – visų tarpų aukštis, „ral.7016“ – spalva, „v.4“ – 4 metrų vartai. Skaičius – tarpo ilgis.' },
       { img: 'lazeris-3', title: 'Spauskite „Įkelti matavimus“' },
       { img: 'lazeris-4', title: 'Kortelės jau užpildytos', text: 'Lieka paspausti „Skaičiuoti sąmatą“.' },

@@ -1,9 +1,9 @@
 # Audrius Aušrotas
 
-Asmeninis tinklapis: Platformos pristatymas, projektai, instrukcijos ir apie autorių. Nuxt 4 + Tailwind CSS 4, be redaktoriaus – tekstai
+Asmeninis tinklapis: InoSoft pristatymas, projektai, instrukcijos ir apie autorių. Nuxt 4 + Tailwind CSS 4, be redaktoriaus – tekstai
 kode.
 
-- `app/duomenys/` – visi tekstai: `as.ts` (kontaktai, meniu), `moduliai.ts` (Platformos modulių aprašymai), `instrukcijos.ts` (žingsniai ir jų
+- `app/duomenys/` – visi tekstai: `as.ts` (kontaktai, meniu), `moduliai.ts` (InoSoft modulių aprašymai), `instrukcijos.ts` (žingsniai ir jų
   nuotraukos), `projektai.ts`
 - `app/components/Grotuvas.vue` ir `Kadras.vue` – instrukcijos: ekranas priartėja prie vietos, kurią reikia paspausti; `Kelias.vue` – vieno
   užsakymo kelias slenkant; `Sluoksniai.vue` – pradžios ekranai

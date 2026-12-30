@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { instrukcijos } from '~/duomenys/instrukcijos'
-import { moduliai, modulis } from '~/duomenys/moduliai'
+import { modulioGrupe, modulis } from '~/duomenys/moduliai'
 
 const { id } = useRoute().params as { id: string }
 const item = modulis(id)!
 if (!item) throw createError({ statusCode: 404, fatal: true })
-usePuslapis(`${item.title} – Platforma`, `${item.trumpai} ${item.kam}`.slice(0, 160))
+usePuslapis(`${item.title} – InoSoft`, `${item.trumpai} ${item.kam}`.slice(0, 160))
 const img = item.img && tikLangas(item.img)
 const langas = img !== item.img
 const telefonas = !!item.img && arTelefonas(item.img)
 const reikia = (item.reikia ?? []).map((kitas) => modulis(kitas)!)
 const susijusios = instrukcijos.filter(({ moduliai: ids }) => ids.includes(id))
-const kiti = moduliai.filter(({ grupe, id: kitas }) => grupe === item.grupe && kitas !== id)
+const grupe = modulioGrupe(id)
+const kiti = grupe.ids.filter((kitas) => kitas !== id).map((kitas) => modulis(kitas)!)
 </script>
 
 <template>
@@ -68,7 +69,7 @@ const kiti = moduliai.filter(({ grupe, id: kitas }) => grupe === item.grupe && k
       </section>
 
       <nav v-if="kiti.length" class="mt-24" aria-label="Kiti šios grupės moduliai">
-        <h2 class="text-2xl font-semibold tracking-tight">{{ item.grupe }}: kiti moduliai</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{{ grupe.title }}: kiti moduliai</h2>
         <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-xl font-semibold tracking-tight"><li v-for="kitas in kiti" :key="kitas.id"><NuxtLink :to="`/platforma/${kitas.id}`" class="text-mute transition-colors hover:text-akcentas">{{ kitas.title }}</NuxtLink></li></ul>
       </nav>
     </div>

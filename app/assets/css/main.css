@@ -21,7 +21,7 @@
   --color-clay: #7a4a2c;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --shadow-ekranas: 0 30px 60px -24px rgb(20 50 140 / 0.35);
+  --shadow-ekranas: 0 30px 60px -24px rgb(40 22 16 / 0.32);
 }
 
 @layer base {
@@ -56,6 +56,7 @@
   &:disabled { opacity: 0.4; cursor: default; transform: none; }
 }
 @utility btn-balta { --idubimas: 0.22; background: linear-gradient(#fff, #eef0f4); color: var(--color-ink); }
+@utility btn-tamsi { background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.11)); color: #fff; }
 @utility nuoroda {
   font-weight: 600; color: var(--color-akcentas); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 160ms;
@@ -82,11 +83,24 @@
   @keyframes atsigulti { to { transform: translateY(-60px) rotateX(38deg) rotateZ(-20deg) scale(1.06); } }
 }
 
+/* Puslapio apačia: pradžios langai, slenkant žemyn, susideda į vieną krūvą */
+.kruva { perspective: 2600px; perspective-origin: 40% 20%; view-timeline: --kruva block; }
+.kruva-stovas { transform-style: preserve-3d; transform: rotateX(50deg) rotateZ(-30deg); }
+.kruva-langas { transform: translateZ(calc(var(--n) * clamp(11px, 1.4vw, 20px))); }
+@supports (view-timeline: --kruva block) {
+  .kruva-langas { animation: susideti linear both; animation-timeline: --kruva; animation-range: entry 35% entry 100%; }
+  @keyframes susideti { from { transform: translateZ(calc(var(--n) * clamp(70px, 11vw, 160px) - 90px)); } }
+}
+
 /* Instrukcijų žyma */
 .zyma { animation: zyma 420ms var(--ease-out) 380ms backwards; }
 .zyma-banga { opacity: 0; animation: banga 1500ms var(--ease-out) 800ms 2 backwards; }
 @keyframes zyma { from { opacity: 0; transform: scale(1.25); } }
 @keyframes banga { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.9); } }
+
+/* Automatinis rodymas: juostelė prisipildo, kol laukiama kito žingsnio (Grotuvas.vue – 3600 ms) */
+.eiga { animation: eiga 3600ms linear; }
+@keyframes eiga { from { width: 0; } to { width: 100%; } }
 
 dialog.didinimas { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), overlay 220ms allow-discrete, display 220ms allow-discrete; opacity: 0; transform: scale(0.97); }
 dialog.didinimas[open] { opacity: 1; transform: none; }
@@ -101,6 +115,7 @@ dialog.didinimas::backdrop { background: rgb(11 26 59 / 0.86); }
   html { scroll-behavior: auto; }
   .sluoksnis { animation: none; }
   .sluoksniai-stovas { animation: none; }
+  .kruva-langas { animation: none; }
   .btn { transform: none !important; }
   .kamera, .zymeklis, .sluoksniai-pokrypis { transition: none !important; }
   .zyma-banga { animation: none; opacity: 0; }

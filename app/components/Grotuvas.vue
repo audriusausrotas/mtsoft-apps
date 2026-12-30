@@ -4,7 +4,6 @@ import type { Zingsnis } from '~/duomenys/instrukcijos'
 
 const props = defineProps<{ zingsniai: Zingsnis[] }>()
 const n = ref(0)
-const priartinti = ref(true)
 const groja = ref(false)
 const kadrai = computed(() => props.zingsniai.map(({ img, title }) => ({ img, alt: title })))
 const telefonas = computed(() => arTelefonas(props.zingsniai[0]?.img ?? ''))
@@ -68,18 +67,27 @@ onBeforeUnmount(() => {
     </ol>
 
     <div class="hidden lg:block">
-      <div class="sticky top-24">
-        <div :class="['rounded-[28px] bg-sky', telefonas ? 'grid place-items-center py-6' : 'p-5']">
-          <button type="button" :class="['block overflow-hidden shadow-ekranas', telefonas ? 'w-[min(19rem,calc((100dvh-20rem)*0.46))] rounded-[2.2rem] border-8 border-ink' : 'mx-auto w-[min(100%,calc((100dvh-17rem)*1.6))] rounded-2xl']" :aria-label="`Padidinti: ${zingsniai[n]?.title}`" @click="didinimas = { name: zingsniai[n]!.img, alt: zingsniai[n]!.title }">
-            <Kadras :kadrai="kadrai" :rodomas="n" :priartinti="priartinti && !telefonas" />
-          </button>
+      <div class="sticky top-24 overflow-hidden rounded-[28px] bg-sky">
+        <div class="bg-ink text-white">
+          <div class="flex items-center gap-2 p-3">
+            <button type="button" class="btn btn-tamsi pl-4 max-xl:pr-4" @click="groti">
+              <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="currentColor" aria-hidden="true"><path :d="groja ? 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z' : 'M8 5v14l11-7z'" /></svg>
+              {{ groja ? 'Stabdyti rodymą' : 'Rodyti automatiškai' }}
+            </button>
+            <p class="ml-auto pr-3 whitespace-nowrap text-onink tabular-nums" aria-live="polite">{{ n + 1 }} iš {{ zingsniai.length }}</p>
+            <button type="button" class="btn btn-tamsi max-xl:px-4" :disabled="n === 0" @click="ranka(n - 1)">Atgal</button>
+            <button type="button" class="btn max-xl:px-4" :disabled="n === zingsniai.length - 1" @click="ranka(n + 1)">Toliau</button>
+          </div>
+          <div class="flex gap-1 px-4 pb-3" aria-hidden="true">
+            <span v-for="(_, i) in zingsniai" :key="i" class="h-1 flex-1 overflow-hidden rounded-full bg-white/18">
+              <i v-if="i <= n" :key="`${groja}`" :class="['block h-full rounded-full bg-org', groja && i === n ? 'eiga' : '']" />
+            </span>
+          </div>
         </div>
-        <div class="mt-4 flex flex-wrap items-center gap-2 max-xl:[&_.btn]:px-4 max-xl:[&_p]:pr-1">
-          <button type="button" class="btn" @click="groti">{{ groja ? 'Sustabdyti' : 'Paleisti' }}</button>
-          <button v-if="!telefonas" type="button" class="btn btn-balta" :aria-pressed="!priartinti" @click="priartinti = !priartinti">{{ priartinti ? 'Visas ekranas' : 'Priartinti' }}</button>
-          <p class="ml-auto pr-3 whitespace-nowrap text-mute tabular-nums" aria-live="polite">{{ n + 1 }} iš {{ zingsniai.length }}</p>
-          <button type="button" class="btn btn-balta" :disabled="n === 0" @click="ranka(n - 1)">Atgal</button>
-          <button type="button" class="btn btn-balta" :disabled="n === zingsniai.length - 1" @click="ranka(n + 1)">Toliau</button>
+        <div :class="telefonas ? 'grid place-items-center py-6' : 'p-5'">
+          <button type="button" :class="['block cursor-zoom-in overflow-hidden shadow-ekranas', telefonas ? 'w-[min(19rem,calc((100dvh-20rem)*0.46))] rounded-[2.2rem] border-8 border-ink' : 'mx-auto w-[min(100%,calc((100dvh-17rem)*1.6))] rounded-2xl']" :aria-label="`Padidinti: ${zingsniai[n]?.title}`" @click="didinimas = { name: zingsniai[n]!.img, alt: zingsniai[n]!.title }">
+            <Kadras :kadrai="kadrai" :rodomas="n" :priartinti="!telefonas" />
+          </button>
         </div>
       </div>
     </div>

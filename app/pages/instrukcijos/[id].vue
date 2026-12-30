@@ -19,19 +19,28 @@ const kita = instrukcijos[index + 1]
       <p class="ivadas mt-3">{{ item.trumpai }}</p>
     </header>
     <div class="wrap mt-8"><Grotuvas :zingsniai="item.zingsniai" /></div>
-    <div class="wrap mt-20 grid gap-x-16 gap-y-12 lg:grid-cols-[1.4fr_1fr]">
-      <section v-if="item.verta" class="rounded-[28px] bg-peach p-8 sm:p-10">
-        <h2 class="text-2xl font-semibold tracking-tight">Verta žinoti</h2>
-        <ul class="mt-4 space-y-3 text-lg text-clay"><li v-for="text in item.verta" :key="text">{{ text }}</li></ul>
-      </section>
-      <div class="space-y-9 self-center">
-        <section>
-          <h2 class="text-xl font-semibold">Susiję moduliai</h2>
-          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2"><li v-for="kitas in item.moduliai" :key="kitas"><NuxtLink :to="`/platforma/${kitas}`" class="nuoroda">{{ modulis(kitas)?.title }}</NuxtLink></li></ul>
-        </section>
+    <section v-if="item.verta" class="wrap mt-16">
+      <div class="grid gap-x-16 gap-y-4 rounded-[28px] bg-peach p-8 sm:p-10 lg:grid-cols-[1fr_2fr]">
+        <h2 class="text-3xl leading-tight font-semibold tracking-tight">Verta žinoti</h2>
+        <ul class="space-y-3 text-lg text-clay"><li v-for="text in item.verta" :key="text">{{ text }}</li></ul>
+      </div>
+    </section>
+    <div class="mt-20 -mb-24 bg-light py-16 sm:-mb-32 lg:py-20">
+      <div :class="['wrap grid gap-x-16 gap-y-12', kita ? 'lg:grid-cols-[1.4fr_1fr]' : '']">
         <section v-if="kita">
-          <h2 class="text-xl font-semibold">Toliau</h2>
-          <div class="mt-3"><InstrukcijosEilute :item="kita" /></div>
+          <h2 class="text-3xl leading-tight font-semibold tracking-tight">Kita instrukcija</h2>
+          <div class="mt-6 rounded-[28px] bg-white px-4 py-1 sm:px-7 sm:py-4"><InstrukcijosEilute :item="kita" /></div>
+        </section>
+        <section>
+          <h2 class="text-3xl leading-tight font-semibold tracking-tight">{{ item.moduliai.length > 1 ? 'Susiję moduliai' : 'Susijęs modulis' }}</h2>
+          <ul class="mt-6 divide-y divide-line border-y border-line">
+            <li v-for="kitas in item.moduliai" :key="kitas">
+              <NuxtLink :to="`/platforma/${kitas}`" class="group block py-4">
+                <span class="block text-lg font-semibold transition-colors duration-200 group-hover:text-akcentas">{{ modulis(kitas)?.title }}</span>
+                <span class="mt-0.5 block text-mute">{{ modulis(kitas)?.trumpai }}</span>
+              </NuxtLink>
+            </li>
+          </ul>
         </section>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { as, meniu } from '~/duomenys/as'
+import { meniu } from '~/duomenys/as'
 
 const paslinkta = ref(false)
 const tikrinti = () => (paslinkta.value = scrollY > 12)
@@ -17,7 +17,7 @@ watch(() => route.fullPath, () => juosta.value?.hidePopover())
 <template>
   <header :class="['sticky top-0 z-40 -mb-18 transition-[background-color,box-shadow] duration-200', paslinkta ? 'bg-white/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md' : '']">
     <div class="wrap flex h-18 items-center gap-4 lg:gap-8">
-      <NuxtLink to="/" class="mr-auto text-lg font-bold tracking-tight whitespace-nowrap">{{ as.vardas }}</NuxtLink>
+      <NuxtLink to="/" class="mr-auto"><Logotipas class="h-8 w-auto" /></NuxtLink>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Meniu">
         <NuxtLink v-for="item in meniu" :key="item.to" :to="item.to" :class="['rounded-xl px-2.5 py-2 font-medium whitespace-nowrap transition-colors lg:px-4', cia(item.to) ? 'bg-ink/8' : 'hover:bg-ink/6']">{{ item.title }}</NuxtLink>
       </nav>

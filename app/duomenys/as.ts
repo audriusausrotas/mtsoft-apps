@@ -7,7 +7,7 @@ export const as = {
 }
 
 export const meniu = [
-  { title: 'Platforma', to: '/platforma' },
+  { title: 'Apie InoSoft', to: '/platforma' },
   { title: 'Projektai', to: '/projektai' },
   { title: 'Instrukcijos', to: '/instrukcijos' },
   { title: 'Apie mane', to: '/apie' },

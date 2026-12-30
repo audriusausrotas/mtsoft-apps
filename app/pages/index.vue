@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { instrukcijos } from '~/duomenys/instrukcijos'
 
-usePuslapis('Platforma – įmonės valdymo sistema: sąmatos, gamyba, grafikai', 'Mažiau darbo, mažiau klaidų ir daugiau laiko klientams: sąmatos per kelias sekundes, pasiūlymai, užsakymai, gamyba ir darbų grafikai vienoje vietoje.')
-const kadrai = ['samata-1', 'samata-4', 'samata-5', 'samata-6', 'samata-7', 'samata-9'].map((img) => ({ img, alt: 'Tvoros sąmatos skaičiavimas' }))
+usePuslapis('InoSoft – įmonės valdymo sistema: sąmatos, gamyba, grafikai', 'Mažiau darbo, mažiau klaidų ir daugiau laiko klientams: sąmatos per kelias sekundes, pasiūlymai, užsakymai, gamyba ir darbų grafikai vienoje vietoje.')
+const kadrai = ['i-samata-2', 'i-samata-6', 'i-samata-7', 'i-samata-10', 'i-samata-13', 'i-samata-16'].map((img) => ({ img, alt: 'Tvoros sąmatos skaičiavimas' }))
 const kadras = ref(4)
 
 const veiklos = [
@@ -12,7 +12,7 @@ const veiklos = [
 ]
 const veikla = ref(0)
 
-// Pagrindiniai moduliai pradžiai; visas sąrašas – puslapyje „Platforma“
+// Pagrindiniai moduliai pradžiai; visas sąrašas – puslapyje „InoSoft“
 const pagrindiniai = [
   { id: 'calculator', title: 'Sąmatų skaičiuoklės', text: 'Pagal jūsų veiklos sritį' },
   { id: 'offers', title: 'Pasiūlymai klientams', text: 'Peržiūra ir patvirtinimas internetu' },
@@ -41,11 +41,11 @@ const pagrindiniai = [
           <p class="mt-6 max-w-md text-2xl leading-snug font-semibold tracking-tight">Mažiau darbo, mažiau klaidų ir daugiau laiko klientams.</p>
           <p class="mt-4 max-w-md text-lg text-onsky">Sąmatos, pasiūlymai, medžiagų užsakymai, gamyba ir darbų grafikai vienoje sistemoje. Tai, kas užimdavo valandas, padaroma vienu mygtuko paspaudimu.</p>
           <p class="mt-8 flex flex-wrap gap-3">
-            <NuxtLink to="/platforma" class="btn">Pamatyti Platformą</NuxtLink>
+            <NuxtLink to="/platforma" class="btn">Pamatyti InoSoft</NuxtLink>
             <a href="#kontaktai" class="btn btn-balta">Susisiekti</a>
           </p>
         </div>
-        <Sluoksniai class="mx-auto mt-14 -mb-6 w-[88%] [--gylis:0.45] sm:w-[34rem] lg:m-0 lg:ml-[7vw] lg:w-[min(52vw,760px)] lg:[--gylis:0.9]" />
+        <Sluoksniai class="mx-auto mt-24 -mb-6 w-[88%] [--gylis:0.45] sm:w-[34rem] lg:m-0 lg:ml-[7vw] lg:w-[min(52vw,760px)] lg:[--gylis:0.9]" />
       </div>
     </section>
 
@@ -74,11 +74,11 @@ const pagrindiniai = [
             <p class="mt-3 max-w-md text-mute">Darbus brigadoms ir gamybai sudėliojate viename lange. Kiekvienas darbuotojas prisijungia prie savo paskyros ir mato jam skirtus darbus.</p>
           </div>
           <div class="relative h-64 sm:h-[22rem]">
-            <div class="absolute inset-0 left-10 overflow-hidden rounded-tl-2xl bg-[#121414] shadow-ekranas sm:left-24">
-              <Nuotrauka name="t-grafikas-tamsi" alt="Dviejų brigadų ir gamybos grafikas" sizes="(min-width: 1024px) 760px, 170vw" class="h-auto w-[190%] max-w-none -translate-y-[11%] sm:w-[125%] lg:w-[155%] xl:w-full" />
+            <div class="absolute inset-0 left-10 overflow-hidden rounded-tl-2xl bg-[#f0f0f0] shadow-ekranas ring-1 ring-ink/10 sm:left-24">
+              <Nuotrauka name="t-savaite" alt="Dviejų brigadų ir gamybos grafikas" sizes="(min-width: 1024px) 760px, 170vw" class="h-auto w-[190%] max-w-none -translate-y-[11%] sm:w-[125%] lg:w-[155%] xl:w-full" />
             </div>
-            <div class="absolute bottom-0 left-0 h-52 w-32 overflow-hidden rounded-t-[1.4rem] border-[5px] border-b-0 border-ink bg-[#121414] transition-transform duration-300 ease-out sm:h-80 sm:w-48 sm:rounded-t-[2rem] sm:border-[7px] sm:border-b-0 [@media(hover:hover)]:group-hover:-translate-y-1.5">
-              <Nuotrauka name="t-telefonas-tamsi" alt="Brigados darbai telefone" sizes="200px" class="h-auto w-full" />
+            <div class="absolute bottom-0 left-0 h-52 w-32 overflow-hidden rounded-t-[1.4rem] border-[5px] border-b-0 border-ink bg-white transition-transform duration-300 ease-out sm:h-80 sm:w-48 sm:rounded-t-[2rem] sm:border-[7px] sm:border-b-0 [@media(hover:hover)]:group-hover:-translate-y-1.5">
+              <Nuotrauka name="t-telefonas" alt="Brigados darbai telefone" sizes="200px" class="h-auto w-full" />
             </div>
           </div>
         </NuxtLink>
