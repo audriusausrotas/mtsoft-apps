@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
       <li v-for="(item, i) in zingsniai" :id="String(i + 1)" :key="i">
         <div :class="['relative lg:rounded-2xl lg:px-4 lg:py-3 lg:transition-colors lg:duration-200', i === n ? 'lg:bg-sky' : 'lg:hover:bg-light']">
           <h2 class="flex gap-4 text-lg leading-snug font-semibold">
-            <span :class="['grid size-8 shrink-0 place-items-center rounded-full bg-blue text-base text-white tabular-nums lg:transition-colors', i === n ? '' : 'lg:bg-light lg:text-mute']">{{ i + 1 }}</span>
+            <span :class="['grid size-8 shrink-0 place-items-center rounded-full bg-akcentas text-base text-white tabular-nums lg:transition-colors', i === n ? '' : 'lg:bg-light lg:text-mute']">{{ i + 1 }}</span>
             <span class="pt-0.5 lg:hidden">{{ item.title }}</span>
             <button type="button" class="hidden pt-0.5 text-left after:absolute after:inset-0 lg:block" :aria-current="i === n ? 'step' : undefined" @click="ranka(i)">{{ item.title }}</button>
           </h2>

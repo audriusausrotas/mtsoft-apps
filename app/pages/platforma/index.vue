@@ -12,10 +12,10 @@ const visada = moduliai.filter((item) => item.visada).length
 
 <template>
   <div>
-    <header class="bg-[linear-gradient(#e4edff,#fff)] pt-32 pb-16 sm:pt-40">
+    <header class="bg-[linear-gradient(var(--color-sky),#fff)] pt-32 pb-16 sm:pt-40">
       <div class="wrap">
         <h1 class="didelis max-w-[14ch]">Nuo pirmo skambučio iki garantijos</h1>
-        <p class="ivadas mt-6">Platforma – viena sistema biurui, cechui ir brigadoms. Štai kaip per ją keliauja vienas užsakymas.</p>
+        <p class="ivadas mt-6">Platforma – viena sistema biurui, gamybai ir brigadoms. Štai kaip per ją keliauja vienas užsakymas.</p>
         <p class="mt-8"><a href="#moduliai" class="btn">Visi moduliai</a></p>
       </div>
     </header>
@@ -58,7 +58,7 @@ const visada = moduliai.filter((item) => item.visada).length
               <p class="p-8 pb-6 text-2xl leading-snug font-semibold tracking-tight">{{ aktyvus.title }}</p>
               <div v-if="aktyvus.img && arTelefonas(aktyvus.img)" class="mx-auto h-[25rem] w-60 overflow-hidden rounded-t-[2.2rem] border-8 border-b-0 border-ink bg-white"><Nuotrauka :name="aktyvus.img" alt="" sizes="240px" class="w-full" /></div>
               <div v-else-if="aktyvus.img" class="ml-8 h-[24rem] overflow-hidden rounded-tl-2xl bg-white shadow-ekranas"><Nuotrauka :name="tikLangas(aktyvus.img)" alt="" sizes="900px" class="h-full w-auto max-w-none" /></div>
-              <ul v-else class="space-y-3 self-start px-8 text-lg text-[#3c5185]"><li v-for="gali in aktyvus.gali" :key="gali">{{ gali }}</li></ul>
+              <ul v-else class="space-y-3 self-start px-8 text-lg text-onsky"><li v-for="gali in aktyvus.gali" :key="gali">{{ gali }}</li></ul>
             </div>
           </div>
         </aside>

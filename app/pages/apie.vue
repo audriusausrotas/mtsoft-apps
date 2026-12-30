@@ -18,7 +18,7 @@ const moku = [
 
 <template>
   <div>
-    <header class="bg-[linear-gradient(#e4edff,#fff)] pt-32 pb-12 sm:pt-40">
+    <header class="bg-[linear-gradient(var(--color-sky),#fff)] pt-32 pb-12 sm:pt-40">
       <div class="wrap">
         <h1 class="didelis max-w-[17ch]">Programuoju sistemas, kuriomis pats dirbu</h1>
         <div class="mt-10 grid gap-x-16 gap-y-6 text-lg lg:grid-cols-2">
@@ -39,16 +39,16 @@ const moku = [
     </section>
 
     <section class="wrap pt-20 sm:pt-28">
-      <div class="rounded-[28px] bg-blue p-8 text-white sm:p-14">
+      <div class="rounded-[28px] bg-ink p-8 text-white sm:p-14">
         <h2 class="antraste">Su kuo dirbu</h2>
         <dl class="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           <div v-for="item in moku" :key="item.title">
             <dt class="text-xl font-semibold">{{ item.title }}</dt>
-            <dd class="mt-1.5 text-[#d5e0ff]">{{ item.text }}</dd>
+            <dd class="mt-1.5 text-onink">{{ item.text }}</dd>
           </div>
         </dl>
       </div>
-      <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3"><NuxtLink to="/projektai" class="nuoroda">Mano projektai</NuxtLink><a :href="as.linkedin" class="nuoroda">LinkedIn</a><a :href="as.github" class="nuoroda">GitHub</a></p>
+      <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3"><NuxtLink to="/projektai" class="nuoroda">Mano projektai</NuxtLink><a :href="as.linkedin" class="nuoroda">LinkedIn</a></p>
     </section>
   </div>
 </template>

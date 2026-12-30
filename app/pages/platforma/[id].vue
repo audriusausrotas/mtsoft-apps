@@ -16,13 +16,13 @@ const kiti = moduliai.filter(({ grupe, id: kitas }) => grupe === item.grupe && k
 
 <template>
   <article>
-    <header class="bg-[linear-gradient(#e4edff,#f3f7ff)] pt-28 sm:pt-32">
+    <header class="bg-[linear-gradient(var(--color-sky),var(--color-mist))] pt-28 sm:pt-32">
       <div :class="['wrap', telefonas ? 'grid grid-cols-[minmax(0,1fr)] items-end gap-x-14 lg:grid-cols-[1.4fr_1fr]' : '']">
         <div class="pb-14">
           <NuxtLink to="/platforma#moduliai" class="nuoroda">Visi moduliai</NuxtLink>
           <h1 class="antraste mt-6 max-w-3xl sm:text-6xl">{{ item.title }}</h1>
           <p class="mt-5 max-w-2xl text-xl font-medium">{{ item.trumpai }}</p>
-          <p class="mt-3 max-w-2xl text-lg text-[#3c5185]">{{ item.kam }}</p>
+          <p class="mt-3 max-w-2xl text-lg text-onsky">{{ item.kam }}</p>
           <p v-if="item.uzsakymu" class="mt-5 inline-block rounded-2xl bg-peach px-4 py-2 font-medium text-clay">Pritaikoma pagal užsakymą</p>
         </div>
         <div v-if="item.img && telefonas" class="mx-auto h-[26rem] w-72 max-w-full overflow-hidden rounded-t-[2.4rem] border-8 border-b-0 border-ink bg-white"><Nuotrauka :name="item.img" :alt="`${item.title}: vaizdas telefone`" sizes="290px" eager class="w-full" /></div>
@@ -36,14 +36,14 @@ const kiti = moduliai.filter(({ grupe, id: kitas }) => grupe === item.grupe && k
           <h2 class="text-3xl font-semibold tracking-tight">Ką galima daryti</h2>
           <ul class="mt-6">
             <li v-for="text in item.gali" :key="text" class="flex gap-4 border-t border-line py-4 text-lg">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="mt-1 size-5 shrink-0 text-blue"><path d="m4.500 12.500 5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="mt-1 size-5 shrink-0 text-akcentas"><path d="m4.500 12.500 5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
               {{ text }}
             </li>
           </ul>
         </section>
-        <section class="self-start rounded-[28px] bg-blue p-8 text-white sm:p-10">
+        <section class="self-start rounded-[28px] bg-ink p-8 text-white sm:p-10">
           <h2 class="text-3xl font-semibold tracking-tight">Vyksta savaime</h2>
-          <ul class="mt-6 space-y-4 text-lg text-[#e3ebff]"><li v-for="text in item.savaime" :key="text">{{ text }}</li></ul>
+          <ul class="mt-6 space-y-4 text-lg text-onink"><li v-for="text in item.savaime" :key="text">{{ text }}</li></ul>
         </section>
       </div>
 
@@ -69,7 +69,7 @@ const kiti = moduliai.filter(({ grupe, id: kitas }) => grupe === item.grupe && k
 
       <nav v-if="kiti.length" class="mt-24" aria-label="Kiti šios grupės moduliai">
         <h2 class="text-2xl font-semibold tracking-tight">{{ item.grupe }}: kiti moduliai</h2>
-        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-xl font-semibold tracking-tight"><li v-for="kitas in kiti" :key="kitas.id"><NuxtLink :to="`/platforma/${kitas.id}`" class="text-mute transition-colors hover:text-blue">{{ kitas.title }}</NuxtLink></li></ul>
+        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-1.5 text-xl font-semibold tracking-tight"><li v-for="kitas in kiti" :key="kitas.id"><NuxtLink :to="`/platforma/${kitas.id}`" class="text-mute transition-colors hover:text-akcentas">{{ kitas.title }}</NuxtLink></li></ul>
       </nav>
     </div>
   </article>

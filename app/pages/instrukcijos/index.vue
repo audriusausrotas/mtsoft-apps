@@ -12,7 +12,7 @@ const grupes = computed(() =>
 
 <template>
   <div>
-    <header class="bg-[linear-gradient(#e4edff,#fff)] pt-32 pb-10 sm:pt-40">
+    <header class="bg-[linear-gradient(var(--color-sky),#fff)] pt-32 pb-10 sm:pt-40">
       <div class="wrap">
         <h1 class="didelis max-w-[12ch]">Ką norite padaryti?</h1>
         <p class="ivadas mt-6">Kiekvienas žingsnis – su paveikslėliu, kuriame pažymėta, kur spausti.</p>

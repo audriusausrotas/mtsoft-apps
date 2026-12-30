@@ -28,7 +28,7 @@ export const projektai: Projektas[] = [
   {
     id: 'gamybos-sistema',
     title: 'Sistema tvorų gamybos įmonei',
-    kam: '14 žmonių: biuras, gamyba ir montavimo brigados',
+    kam: 'Biurui, gamybai ir montavimo brigadoms',
     text: [
       'Pirmoji didelė sistema. Sukūriau ją įmonei, kurioje pats ja naudojuosi, todėl kiekvieną dieną matau, kas joje patogu, o kas ne. Iš jos išaugo Platforma.',
     ],

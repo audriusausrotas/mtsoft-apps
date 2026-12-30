@@ -22,7 +22,7 @@ const fonai = ['bg-sky', 'bg-light', '', 'bg-peach', '', 'bg-light', 'bg-sky', '
           <ul v-if="item.image" class="mt-6"><li v-for="faktas in item.faktai" :key="faktas" class="border-t border-line py-3">{{ faktas }}</li></ul>
           <p class="mt-3 text-mute">{{ item.technologijos }}</p>
         </div>
-        <ul v-if="!item.image" class="space-y-5 rounded-[28px] bg-blue p-8 text-xl leading-snug font-medium text-white sm:p-10"><li v-for="faktas in item.faktai" :key="faktas">{{ faktas }}</li></ul>
+        <ul v-if="!item.image" class="space-y-5 rounded-[28px] bg-ink p-8 text-xl leading-snug font-medium text-white sm:p-10"><li v-for="faktas in item.faktai" :key="faktas">{{ faktas }}</li></ul>
       </article>
       <p class="text-mute">Ekrano nuotraukos – iš bandomosios Platformos. Įmonės, klientai ir adresai jose išgalvoti.</p>
     </div>
