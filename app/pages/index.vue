@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { instrukcijos } from '~/duomenys/instrukcijos'
 
-usePuslapis('InoSoft – įmonės valdymo sistema: sąmatos, gamyba, grafikai', 'Mažiau darbo, mažiau klaidų ir daugiau laiko klientams: sąmatos per kelias sekundes, pasiūlymai, užsakymai, gamyba ir darbų grafikai vienoje vietoje.')
+usePuslapis('InoSoft – įmonės valdymo sistema: sąmatos, gamyba, grafikai', 'Mažiau darbo, mažiau klaidų ir daugiau laiko klientams: sąmatos per kelias sekundes, pasiūlymai, užsakymai, gamyba ir darbų grafikai vienoje vietoje.', 'InoSoft – įmonės valdymo sistema')
 const kadrai = ['i-samata-2', 'i-samata-6', 'i-samata-7', 'i-samata-10', 'i-samata-13', 'i-samata-16'].map((img) => ({ img, alt: 'Tvoros sąmatos skaičiavimas' }))
 const kadras = ref(4)
 

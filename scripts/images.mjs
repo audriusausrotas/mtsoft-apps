@@ -47,7 +47,6 @@ if (isMainThread) {
     worker.on('message', ([file, out]) => gauta.set(file, out)).on('error', reject).on('exit', (code) => (code ? reject(new Error(`Nepavyko: ${code}`)) : resolve()))
   })))
   const out = Object.assign({}, ...files.map((file) => gauta.get(file)))
-  await sharp(await turkio('images-src/m-projektas.png')).resize({ width: 1200, height: 630, fit: 'cover', position: 'top' }).jpeg({ quality: 84 }).toFile('public/img/dalintis.jpg')
   writeFileSync('app/duomenys/nuotraukos.json', JSON.stringify(out) + '\n')
   console.log(`Paruošta: ${Object.keys(out).length}`)
 } else {
