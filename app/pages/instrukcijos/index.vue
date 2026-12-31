@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { instrukcijos, instrukcijuGrupes } from '~/duomenys/instrukcijos'
+import { temuSarasas } from '~/duomenys/temos'
 
 usePuslapis('Instrukcijos – kaip naudotis InoSoft', 'Kur ką spausti: žingsniai su paveikslėliais biurui, gamybai, sandėliui, montuotojams ir tinklapio redaktoriams.')
 const ieskoma = ref('')
-const grupes = computed(() =>
-  instrukcijuGrupes
-    .map((title) => ({ title, items: instrukcijos.filter((item) => item.grupe === title && atitinka(ieskoma.value, item.title, item.trumpai, ...item.zingsniai.flatMap((z) => [z.title, z.text ?? '']))) }))
-    .filter((item) => item.items.length),
+const rasta = computed(() =>
+  temuSarasas
+    .map((tema) => ({ id: tema.id, title: tema.title, items: tema.dalys.flatMap((dalis) => dalis.punktai).filter((item) => atitinka(ieskoma.value, tema.title, item.title, item.trumpai, ...item.zingsniai.flatMap((z) => [z.title, z.text ?? '']))) }))
+    .filter((tema) => tema.items.length),
 )
 </script>
 
@@ -19,12 +19,15 @@ const grupes = computed(() =>
         <Laukas v-model="ieskoma" label="Ieškoti instrukcijos" placeholder="Ieškoti: nuolaida, brigada…" class="mt-9" />
       </div>
     </header>
-    <div class="wrap min-h-[70dvh] space-y-16 pt-8">
-      <p v-if="!grupes.length" class="text-lg text-mute">Tokios instrukcijos dar nėra. Parašykite man, ir ją padarysiu.</p>
-      <section v-for="grupe in grupes" :key="grupe.title">
-        <h2 class="text-3xl font-semibold tracking-tight">{{ grupe.title }}</h2>
-        <ul class="mt-5 grid gap-x-10 gap-y-2 lg:grid-cols-2"><li v-for="item in grupe.items" :key="item.id" class="min-w-0"><InstrukcijosEilute :item="item" /></li></ul>
-      </section>
+    <div class="min-h-[70dvh]">
+      <div v-if="ieskoma.trim()" class="wrap space-y-16 pt-8">
+        <p v-if="!rasta.length" class="text-lg text-mute">Tokios instrukcijos dar nėra. Parašykite man, ir ją padarysiu.</p>
+        <section v-for="tema in rasta" :key="tema.id">
+          <h2 class="text-3xl font-semibold tracking-tight">{{ tema.title }}</h2>
+          <ul class="mt-5 grid gap-x-10 gap-y-2 lg:grid-cols-2"><li v-for="item in tema.items" :key="item.id" class="min-w-0"><InstrukcijosEilute :item="item" /></li></ul>
+        </section>
+      </div>
+      <TemosMeniu v-else />
     </div>
   </div>
 </template>

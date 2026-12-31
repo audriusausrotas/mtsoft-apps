@@ -8,7 +8,6 @@ export interface Instrukcija {
   id: string
   title: string
   trumpai: string
-  grupe: string
   moduliai: string[]
   zingsniai: Zingsnis[]
   verta?: string[] // ką dar verta žinoti
@@ -28,8 +27,10 @@ const meniuGrafikas: Zingsnis = { img: 'k-meniu-grafikas', title: 'Meniu viršuj
 const projektasSodai: Zingsnis = { img: 'k-projektas-sodai', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' }
 const kitaAtaskaitos: Zingsnis = { img: 'k-kita-ataskaitos', title: 'Atidarykite „Ataskaitos“', text: 'Meniu viršuje spauskite „Kita“, tada „Ataskaitos“.' }
 const adminTinklapis: Zingsnis = { img: 'k-admin-tinklapis', title: 'Atidarykite tinklapio redagavimą', text: 'Meniu viršuje spauskite „Admin“, tada „Tinklapis“.' }
-
-export const instrukcijuGrupes = ['Pradžia', 'Projektas ir sąmata', 'Projekto valdymas', 'Grafikas', 'Tvorų gamyba', 'Vartų gamyba', 'Montavimas', 'Vadovui', 'Dirbtinis intelektas', 'Tinklapis', 'Nustatymai', 'Papildomi moduliai']
+const meniuUzklausos: Zingsnis = { img: 'k-meniu-uzklausos', title: 'Meniu viršuje spauskite „Užklausos“', text: 'Čia suplaukia laiškai, „Facebook“ formos ir žinutės, tinklapio pokalbiai. Skaičius rodo, kiek dar neskaityta.' }
+const meniuUzsakymai: Zingsnis = { img: 'k-meniu-uzsakymai', title: 'Meniu viršuje spauskite „Užsakymai“', text: 'Projekte tą patį užsakymą atidaro mygtukas „Tvora“ dalyje „Veiksmai“.' }
+const naujasProjektas: Zingsnis = { img: 'k-naujas-projektas', title: 'Spauskite „Naujas projektas“', text: 'Prisijungus atsidaro projektų sąrašas, mygtukas – viršuje dešinėje.' }
+const ataskKpi: Zingsnis = { img: 'k-atask-kpi', title: 'Pasirinkite skirtuką „KPI ir bonusai“' }
 
 export const instrukcijos: Instrukcija[] = [
   // ——— Pradžia
@@ -37,7 +38,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'prisijungti',
     title: 'Prisijungti',
     trumpai: 'El. paštas, slaptažodis ir ką daryti jį pamiršus.',
-    grupe: 'Pradžia',
     moduliai: ['prisijungimas'],
     zingsniai: [
       { img: 'i-prisijungti-1', title: 'Atidarykite savo įmonės sistemą ir įveskite duomenis', text: 'Naršyklėje įrašykite savo įmonės sistemos adresą, kurį gavote iš vadovo. Įveskite el. paštą ir slaptažodį, su kuriais registravotės.' },
@@ -52,7 +52,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'imone',
     title: 'Suvesti įmonės duomenis ir parašą',
     trumpai: 'Rekvizitai, kurie atsiras pasiūlymuose, sutartyse ir sąskaitose.',
-    grupe: 'Pradžia',
     moduliai: ['nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -66,9 +65,8 @@ export const instrukcijos: Instrukcija[] = [
   },
   {
     id: 'darbuotojas',
-    title: 'Pridėti darbuotoją',
-    trumpai: 'Žmogus užsiregistruoja pats, administratorius parenka jam tipą ir patvirtina.',
-    grupe: 'Pradžia',
+    title: 'Pridėti, pakeisti ir išjungti darbuotojus',
+    trumpai: 'Žmogus registruojasi pats, o administratorius jį patvirtina, prireikus atjungia arba ištrina.',
     moduliai: ['vartotojai', 'prisijungimas'],
     zingsniai: [
       { img: 'i-darbuotojas-1', title: 'Darbuotojas atidaro „Registruotis“', text: 'Duokite jam savo įmonės sistemos adresą. Jį atidarius naršyklėje, šalia „Prisijungti“ yra skirtukas „Registruotis“.' },
@@ -77,14 +75,18 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'i-darbuotojas-3', title: 'Raskite naują žmogų ir parinkite tipą', text: 'Jo kortelėje pasirinkite, kuo jis dirba: vadybininkas, gamyba, montavimas. Nuo tipo priklauso, ką jis matys.' },
       { img: 'i-darbuotojas-4', title: 'Pakeiskite į „Patvirtintas“', text: 'Be tipo patvirtinti neleis: sistema turi žinoti, ką tam žmogui rodyti.' },
       { img: 'i-darbuotojas-5', title: 'Darbuotojas jau gali prisijungti', text: 'Žalia būsena reiškia, kad paskyra veikia.' },
+      { img: 'i-vartotojai-1', title: 'Pakeiskite paskyros tipą', text: 'Pasirinkite naują tipą žmogaus kortelėje. Nuo jo priklauso, kuriuos langus žmogus mato.' },
+      { img: 'i-vartotojai-2', title: 'Išėjusį darbuotoją išjunkite', text: 'Pakeiskite į „Nepatvirtintas“: prisijungti jis nebegalės, o visi jo darbai ir komentarai liks.' },
+      { img: 'i-vartotojai-3', title: 'Atjunkite visus žmogaus įrenginius', text: 'Mygtukas su rodykle. Naudinga, kai pametamas telefonas: žmogui reikės prisijungti iš naujo.' },
+      { img: 'i-vartotojai-4', title: 'Po trimis taškais – „Pašalinti patikimus įrenginius“', text: 'Kitą kartą jungdamasis žmogus vėl turės įvesti kodą iš el. pašto.' },
+      { img: 'i-vartotojai-5', title: 'Ištrinkite tik nereikalingą paskyrą', text: 'Šiukšliadėžė ištrina visam laikui ir paprašo patvirtinti. Dirbusį žmogų geriau išjungti.' },
     ],
-    verta: ['Žmogui išėjus iš darbo pakeiskite į „Nepatvirtintas“: jo prisijungimai nutrūksta iš karto, o jo darbai lieka.', 'Ar gali registruotis bet kas, nustatoma skiltyje „Saugumas“.'],
+    verta: ['Ar gali registruotis bet kas, nustatoma nustatymų skiltyje „Saugumas“.'],
   },
   {
     id: 'pastas',
     title: 'Siųsti laiškus iš savo pašto',
     trumpai: 'Pasiūlymai ir dokumentai klientui išeis jūsų adresu, o atsakymai grįš jums.',
-    grupe: 'Pradžia',
     moduliai: ['nustatymai', 'offers'],
     zingsniai: [
       { img: 'i-pastas-1', title: 'Atidarykite savo profilį', text: 'Bet kuriame lange paspauskite savo inicialus viršuje dešinėje, tada „Profilis“.' },
@@ -96,10 +98,9 @@ export const instrukcijos: Instrukcija[] = [
   },
   {
     id: 'klientai',
-    title: 'Suvesti pastovius klientus',
-    trumpai: 'Kad kuriant projektą nereikėtų kaskart rašyti tų pačių duomenų.',
-    grupe: 'Pradžia',
-    moduliai: ['clients'],
+    title: 'Suvesti klientus ir tiekėjus',
+    trumpai: 'Vieną kartą, kad paskui jų duomenų nebereikėtų rašyti.',
+    moduliai: ['clients', 'suppliers'],
     zingsniai: [
       { img: 'k-kita-klientai', title: 'Atidarykite „Klientai“', text: 'Meniu viršuje spauskite „Kita“, tada „Klientai“.' },
       { img: 'i-klientai-1', title: 'Spauskite „Naujas klientas“', text: 'Į sąrašą verta kelti tik pastovius klientus. Vienkartinį užtenka įrašyti pačiame projekte.' },
@@ -107,23 +108,55 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'i-klientai-3', title: 'Išsaugokite' },
       { img: 'i-klientai-4', title: 'Klientas – sąraše', text: 'Paspaudus telefoną skambinama, paspaudus adresą atsidaro žemėlapis. Pataisyti galima per tris taškus.' },
       { img: 'i-klientai-5', title: 'Kurdami projektą spauskite „Pasirinkti iš klientų“', text: 'Kliento vardas, telefonas, el. paštas ir adresas įrašomi patys.' },
-    ],
-    verta: ['Suvesti apsimoka tik tuos, kurie užsako ne kartą. Vienkartinio kliento duomenys lieka jo projekte.'],
-  },
-  {
-    id: 'tiekejai',
-    title: 'Suvesti tiekėjus',
-    trumpai: 'Kam siųsite medžiagų užsakymus ir kas gamina vartus.',
-    grupe: 'Pradžia',
-    moduliai: ['suppliers'],
-    zingsniai: [
-      { img: 'k-kita-tiekejai', title: 'Atidarykite „Tiekėjai“', text: 'Meniu viršuje spauskite „Kita“, tada „Tiekėjai“.' },
+      { img: 'k-kita-tiekejai', title: 'Tiekėjams atidarykite „Tiekėjai“', text: 'Meniu viršuje spauskite „Kita“, tada „Tiekėjai“.' },
       { img: 'i-tiekejai-1', title: 'Spauskite „Naujas tiekėjas“' },
       { img: 'i-tiekejai-2', title: 'Įrašykite įmonę ir žmogų, kuris priima užsakymus', text: 'Svarbiausias laukas – el. paštas: juo išeis jūsų medžiagų užsakymai.' },
       { img: 'i-tiekejai-3', title: 'Išsaugokite' },
       { img: 'i-tiekejai-4', title: 'Tiekėjas – sąraše', text: 'Nuo šiol jį galėsite pasirinkti užsakydami medžiagas projekte ir skirdami vartų gamintoją.' },
     ],
-    verta: ['Tiekėjui galima duoti prisijungimą: jis matys tik jam skirtus užsakymus ir pats pažymės, kas išsiųsta.'],
+    verta: ['Tiekėjui galima duoti prisijungimą: jis matys tik jam skirtus užsakymus. Jo paskyros el. paštas turi sutapti su tuo, kurį įrašėte čia.'],
+  },
+  {
+    id: 'paskyra',
+    title: 'Pakeisti slaptažodį ir kitus savo duomenis',
+    trumpai: 'Telefonas, spalva, tamsi tema ir pamestas įrenginys.',
+    moduliai: ['prisijungimas', 'vartotojai'],
+    zingsniai: [
+      { img: 'i-paskyra-1', title: 'Atidarykite „Profilis“', text: 'Viršuje dešinėje paspauskite apskritimą su savo raidėmis, tada „Profilis“. Čia pat yra ir „Atsijungti“.' },
+      { img: 'i-paskyra-2', title: 'Įrašykite pavardę ir telefoną', text: 'Šalia pakeisto lauko atsiranda mygtukas su varnele: jį paspaudus išsaugoma. Vardo ir el. pašto pakeisti negalima.' },
+      { img: 'i-paskyra-3', title: 'Pasirinkite programos spalvą', text: 'Spalvą matysite tik jūs ir tik šioje naršyklėje. Kad grįžtų įmonės spalva, spauskite „Įmonės spalva“.' },
+      { img: 'i-paskyra-4', title: 'Įjunkite tamsią temą', text: 'Saulės ir mėnulio jungiklis yra viršuje. Paspaudus dar kartą, grįžta šviesi.' },
+      { img: 'i-paskyra-5', title: 'Pakeiskite slaptažodį', text: 'Įrašykite dabartinį, du kartus naują ir spauskite „Išsaugoti slaptažodį“. Kiti jūsų įrenginiai bus atjungti.' },
+      { img: 'i-paskyra-6', title: 'Pametėte telefoną? Pašalinkite jį', text: 'Dalyje „Patikimi įrenginiai“ prie jo spauskite šiukšliadėžę: tas įrenginys atjungiamas iš karto.' },
+    ],
+  },
+  {
+    id: 'pranesimai',
+    title: 'Matyti pranešimus',
+    trumpai: 'Varpelis pasako, kas naujo, ir nuveda į reikiamą langą.',
+    moduliai: ['notifications'],
+    zingsniai: [
+      { img: 'i-pranesimai-1', title: 'Viršuje spauskite varpelį', text: 'Raudonas skaičius rodo, kiek pranešimų dar neperskaitėte.' },
+      { img: 'i-pranesimai-2', title: 'Paspauskite pranešimą', text: 'Atsidarys tas projektas ar langas, apie kurį pranešama. Mėlynas taškas žymi neskaitytus.' },
+      { img: 'i-pranesimai-3', title: 'Susitvarkykite sąrašą', text: '„Visi perskaityti“ nuima skaičių, „Išvalyti“ ištrina visus pranešimus.' },
+    ],
+    verta: ['Neperskaityti pranešimai saugomi 90 dienų, perskaityti – 30.'],
+  },
+  {
+    id: 'programele',
+    title: 'Naudotis telefono programėle',
+    trumpai: 'Prisijungimas pirštu, meniu ir atnaujinimas.',
+    moduliai: ['programele'],
+    zingsniai: [
+      { img: 'i-programele-1', title: 'Atidarykite programėlę ir prisijunkite', text: 'Tuo pačiu el. paštu ir slaptažodžiu kaip kompiuteryje.' },
+      { img: 'i-programele-2', title: 'Įjunkite atrakinimą pirštu', text: 'Spauskite „Taip“, ir slaptažodžio kaskart rašyti nereikės.' },
+      { img: 'i-programele-3', title: 'Pagrindiniai langai – apačioje', text: 'Kiti – po trimis taškais.' },
+      { img: 'i-programele-4', title: 'Paskyrą rasite viršuje dešinėje' },
+      { img: 'i-programele-5', title: '„Šis įrenginys“ – piršto nustatymai' },
+      { img: 'i-programele-6', title: 'Pasirinkite, kada prašyti piršto', text: 'Pavyzdžiui, po 1 valandos nenaudojimo arba kiekvieną kartą.' },
+      { img: 'i-programele-7', title: 'Atsirado nauja versija? Spauskite „Atnaujinti“', text: 'Programėlė pati atsisiunčia ir atidaro diegimo langą. Sistemos langai naujausi ir be to.' },
+    ],
+    verta: ['Programėlė daroma pagal užsakymą. Be jos viskas veikia ir telefono naršyklėje.'],
   },
 
   // ——— Projektas ir sąmata
@@ -131,7 +164,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'samata',
     title: 'Sukurti projektą ir paskaičiuoti tvorą',
     trumpai: 'Nuo kliento vardo iki visų medžiagų, darbų ir pelno.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['calculator', 'projects'],
     zingsniai: [
       { img: 'k-naujas-projektas', title: 'Spauskite „Naujas projektas“', text: 'Prisijungus atsidaro projektų sąrašas, mygtukas – viršuje dešinėje. Iš kito lango į sąrašą grįšite per meniu „Projektai“.' },
@@ -152,13 +184,12 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'i-samata-16', title: 'Išsaugokite projektą' },
       { img: 'i-samata-17', title: 'Projektas paruoštas', text: 'Iš čia siunčiate pasiūlymą, užsakote medžiagas, darote dokumentus ir perduodate gamybai.' },
     ],
-    verta: ['Uždarėte langą neišsaugoję? Atidarius iš naujo skaičiavimas atkuriamas.', 'Perskaičiuojant įrašytą projektą klientui jau pažadėtos kainos nepasikeičia.'],
+    verta: ['Uždarėte langą neišsaugoję? Atidarius iš naujo skaičiavimas atkuriamas.', 'Perskaičiuojant įrašytą projektą klientui jau pažadėtos kainos nepasikeičia.', 'Kortelės viršuje tvorą galima pakeisti į tvoralentę, segmentinę, šukų tvorą arba lauko žaliuzes.'],
   },
   {
     id: 'vartai-samata',
     title: 'Paskaičiuoti tik vartus',
     trumpai: 'Kai tvoros nereikia: vartai, varteliai, automatika ir pamatas.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['gatecards', 'calculator'],
     zingsniai: [
       { img: 'k-naujas-projektas', title: 'Spauskite „Naujas projektas“', text: 'Prisijungus atsidaro projektų sąrašas, mygtukas – viršuje dešinėje.' },
@@ -178,7 +209,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'nuolaida',
     title: 'Pritaikyti nuolaidą',
     trumpai: 'Įrašote galutinę sumą, o klientas mato ir seną, ir naują.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['calculator', 'offers'],
     zingsniai: [
       projektasIeva,
@@ -194,7 +224,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'redaguoti',
     title: 'Pakeisti jau sukurtą projektą',
     trumpai: 'Klientas persigalvojo: pataisote matmenis ir perskaičiuojate.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['calculator', 'projects'],
     zingsniai: [
       projektasPusu,
@@ -210,7 +239,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'versijos-projekto',
     title: 'Sugrąžinti ankstesnę sąmatą',
     trumpai: 'Kiekvienas išsaugotas variantas lieka, tad visada galima grįžti.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['projects', 'calculator'],
     zingsniai: [
       projektasIeva,
@@ -224,7 +252,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'siusti',
     title: 'Išsiųsti pasiūlymą klientui',
     trumpai: 'Klientas gauna laišką su nuoroda, kurią atsidaro be prisijungimo.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['offers'],
     zingsniai: [
       projektasIeva,
@@ -239,7 +266,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'klientas',
     title: 'Kaip klientas patvirtina arba atmeta pasiūlymą',
     trumpai: 'Kliento akimis: atsidaro, peržiūri ir atsako telefone ar kompiuteryje.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['offers'],
     zingsniai: [
       { img: 'i-klientas-1', title: 'Klientas atsidaro nuorodą iš laiško', text: 'Prisijungti nereikia, užtenka paspausti nuorodą. Matyti, kas siūlo, kam ir iki kada galioja.' },
@@ -255,7 +281,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'rasti',
     title: 'Rasti projektą',
     trumpai: 'Paieška, filtrai ir rūšiavimas projektų sąraše.',
-    grupe: 'Projektas ir sąmata',
     moduliai: ['projects'],
     zingsniai: [
       { img: 'i-rasti-1', title: 'Įrašykite adresą, klientą ar telefoną', text: 'Paieška yra projektų sąrašo viršuje. Tinka ir projekto numeris ar el. paštas, o filtrai ieškant nepaisomi.' },
@@ -266,17 +291,84 @@ export const instrukcijos: Instrukcija[] = [
   },
   {
     id: 'kortele',
-    title: 'Kopijuoti projektą, pratęsti pasiūlymą, gauti nuorodą',
-    trumpai: 'Dažniausi veiksmai pačioje projekto kortelėje.',
-    grupe: 'Projektas ir sąmata',
-    moduliai: ['projects', 'offers'],
+    title: 'Tvarkyti projektus iš sąrašo',
+    trumpai: 'Visas trijų taškų meniu: kopijuoti, pratęsti, archyvuoti, ištrinti.',
+    moduliai: ['projects'],
     zingsniai: [
-      { img: 'i-kortele-1', title: 'Projekto kortelėje spauskite tris taškus', text: 'Čia greičiausiai pasieksite dažniausius veiksmus, neatidarę projekto.' },
-      { img: 'i-kortele-2', title: 'Kopijuokite projektą', text: 'Naudinga, kai kitam klientui reikia beveik to paties: sukuriamas naujas projektas su ta pačia sąmata.' },
-      { img: 'i-kortele-3', title: 'Pratęskite pasiūlymo galiojimą', text: 'Pasiūlymas galioja 30 dienų. Pratęsus skaičiuojama iš naujo, o kliento nuoroda lieka ta pati.' },
+      { img: 'i-kortele-1', title: 'Projekto kortelėje spauskite tris taškus', text: 'Čia visi veiksmai, kuriems projekto atidaryti nereikia.' },
+      { img: 'i-kortele-2', title: 'Pažiūrėkite, ką mato klientas', text: '„Atidaryti pasiūlymą“ parodo tą patį puslapį, kurį gavo klientas.' },
+      { img: 'i-kortele-3', title: 'Pakeiskite sąmatą', text: '„Redaguoti“ iškart atidaro skaičiuoklę, o „Peržiūrėti“ – projektą.' },
       { img: 'i-kortele-4', title: 'Nukopijuokite kliento nuorodą', text: 'Ją galima nusiųsti žinute, jei klientas nenaudoja el. pašto.' },
-      { img: 'i-kortele-5', title: 'Klientas atsisakė?', text: '„Nepatvirtintas“ perkelia projektą į archyvo skiltį „Nepasitvirtinę“, kad netrukdytų. Vėliau jį galima sugrąžinti.' },
+      { img: 'i-kortele-5', title: 'Kopijuokite projektą', text: 'Naudinga, kai kitam klientui reikia beveik to paties: sukuriamas naujas projektas su ta pačia sąmata.' },
+      { img: 'i-kortele-6', title: 'Pratęskite pasiūlymo galiojimą', text: 'Pasiūlymas galioja 30 dienų. Pratęsus skaičiuojama iš naujo, o kliento nuoroda lieka ta pati.' },
+      { img: 'i-kortele-7', title: 'Paslėpkite projektą archyve', text: 'Jis dingsta iš sąrašo, bet lieka archyve, iš kurio galima sugrąžinti.' },
+      { img: 'i-kortele-8', title: 'Klientas atsisakė?', text: '„Nepatvirtintas“ perkelia projektą į archyvo skiltį „Nepasitvirtinę“, kad netrukdytų.' },
+      { img: 'i-kortele-9', title: 'Ištrinkite, jei sukūrėte per klaidą', text: 'Ištrintas projektas dar kurį laiką lieka archyvo skiltyje „Ištrinti“.' },
     ],
+  },
+  {
+    id: 'zaliuzes',
+    title: 'Paskaičiuoti lauko žaliuzes',
+    trumpai: 'Įrašote angos matmenis, o sekcijas ir laikiklius sistema suskaičiuoja pati.',
+    moduliai: ['blinds', 'calculator'],
+    zingsniai: [
+      naujasProjektas,
+      { img: 'i-zaliuzes-1', title: 'Pridėkite kortelę ir pasirinkite „Lauko žaliuzės“', text: 'Spauskite „Sukurti naują“, tada kortelės viršuje pakeiskite rūšį.' },
+      { img: 'i-zaliuzes-2', title: 'Spauskite „Iš tarpų“', text: 'Užteks angų matmenų: žaliuzes sistema suskirsto pati.' },
+      { img: 'i-zaliuzes-3', title: 'Įrašykite angos ilgį ir aukštį', text: 'Jei viršus nuožulnus, aukščiai kairėje ir dešinėje bus skirtingi.' },
+      { img: 'i-zaliuzes-4', title: 'Spauskite „Sugeneruoti“' },
+      { img: 'i-zaliuzes-5', title: 'Patikrinkite sekcijas', text: 'Kiekviena eilutė – viena sekcija. Žaliuzių skaičius jau suskaičiuotas.' },
+      { img: 'i-zaliuzes-6', title: 'Spauskite „Skaičiuoti sąmatą“' },
+      { img: 'i-zaliuzes-7', title: 'Žaliuzės, laikikliai, profiliai ir darbas – sąmatoje', text: 'Toliau viskas kaip su tvora: patikrinkite kainas ir išsaugokite projektą.' },
+    ],
+    verta: ['Prieš pirmą sąmatą suveskite žaliuzių kainas ir laikiklius nustatymuose.'],
+  },
+  {
+    id: 'tvoralente',
+    title: 'Paskaičiuoti tvoralentę arba segmentinę tvorą',
+    trumpai: 'Pakeičiate kortelės rūšį, o toliau viskas kaip įprastai.',
+    moduliai: ['calculator'],
+    zingsniai: [
+      naujasProjektas,
+      { img: 'i-tvoralente-1', title: 'Tvoralentei: kortelėje vietoj „Tvora“ pasirinkite „Tvoralentė“', text: 'Kortelę pridedate mygtuku „Sukurti naują“, kaip ir paprastai tvorai.' },
+      { img: 'i-tvoralente-2', title: 'Įrašykite tarpą ir pasirinkite, ar tvora dvipusė', text: 'Lentelių skaičių sistema suskaičiuoja pagal plotį ir tarpą.' },
+      { img: 'i-tvoralente-3', title: 'Segmentinei tvorai: pakeiskite kortelės rūšį', text: 'Rūšis keičiama kortelės viršuje. Matmenys lieka.' },
+      { img: 'i-tvoralente-4', title: 'Įrašykite ilgį ir aukštį', text: 'Segmentus, stulpus ir laikiklius sistema suskaičiuoja pati: vienas segmentas – 2,5 metro.' },
+      { img: 'i-tvoralente-5', title: 'Spauskite „Skaičiuoti sąmatą“' },
+    ],
+  },
+  {
+    id: 'sukos',
+    title: 'Paskaičiuoti šukų tvorą',
+    trumpai: 'Tvora iš stačių profilių: vieną kartą sukuriate, paskui tik matuojate.',
+    moduliai: ['pickets', 'calculator'],
+    zingsniai: [
+      adminNustatymai2,
+      { img: 'k-nust-tvoros', title: 'Kairėje spauskite „Tvoros“', text: 'Šukų tvorą reikia sukurti vieną kartą.' },
+      { img: 'i-sukos-1', title: 'Spauskite „Nauja tvora“ ir įrašykite pavadinimą', text: 'Profilio plotis ir gylis paimami iš pavadinimo.' },
+      { img: 'i-sukos-2', title: 'Pasirinkite tipą „Šukos“' },
+      { img: 'i-sukos-3', title: 'Įrašykite kainas kiekvienam tarpui', text: 'Savikainą rašote jūs, o kainas pagal maržą suskaičiuoja mygtukas.' },
+      naujasProjektas,
+      { img: 'i-sukos-4', title: 'Kortelės viršuje pasirinkite „Metalinė tvora“', text: 'Taip skaičiuoklėje vadinama šukų tvora.' },
+      { img: 'i-sukos-5', title: 'Pasirinkite tarpą ir profilių padėtį', text: 'Profiliai gali stovėti tiesiai arba pasukti 45°, o viršus – nupjautas kampu.' },
+      { img: 'i-sukos-6', title: 'Įrašykite matmenis ir spauskite „Skaičiuoti sąmatą“', text: 'Kiek profilių reikės, suskaičiuojama pačioje eilutėje.' },
+      { img: 'i-sukos-7', title: 'Tvora sąmatoje' },
+    ],
+  },
+  {
+    id: 'bosch',
+    title: 'Prijungti „Bosch“ matuoklį',
+    trumpai: 'Išmatuotas skaičius per „Bluetooth“ iš karto atsiranda telefone.',
+    moduliai: ['laser', 'programele'],
+    zingsniai: [
+      { img: 'i-bosch-1', title: 'Programėlėje atidarykite skaičiuoklę ir spauskite „Iš lazerio“', text: '„Bluetooth“ ryšys veikia tik telefono programėlėje, naršyklėje – ne.' },
+      { img: 'i-bosch-2', title: 'Įjunkite matuoklį ir spauskite „Ieškoti“', text: 'Matuoklyje turi būti įjungtas „Bluetooth“. Jei jis prijungtas prie „Bosch“ programėlės, pirma ten atjunkite.' },
+      { img: 'i-bosch-3', title: 'Pasirinkite savo matuoklį', text: 'Kitą kartą prie jo prisijungs pati.' },
+      { img: 'i-bosch-4', title: 'Matuokite: skaičius atsiranda ten, kur žymeklis', text: 'Tarp matavimų rašykite komandas, pavyzdžiui, „p“ – priekis, „k“ – kairė pusė.' },
+      { img: 'i-bosch-5', title: 'Matuoti galima ir iš telefono', text: 'Pirmas paspaudimas įjungia spindulį, antras išmatuoja.' },
+      { img: 'i-bosch-6', title: 'Baigę spauskite „Įkelti matavimus“', text: 'Sąmatos kortelės užpildomos pačios.' },
+    ],
+    verta: ['Prisijungus galima pasirinkti, ar skaičius rašyti metrais, ar centimetrais ir kaip apvalinti.'],
   },
 
   // ——— Projekto valdymas
@@ -284,7 +376,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'busenos',
     title: 'Ką reiškia projekto būsenos',
     trumpai: 'Nuo matavimo iki apmokėjimo: kokia eile ir kada kurią dėti.',
-    grupe: 'Projekto valdymas',
     moduliai: ['projects'],
     zingsniai: [
       { img: 'i-busenos-1', title: '„Matavimas“', text: 'Reikia nuvažiuoti ir išmatuoti. Čia laikykite naujus klientus, kuriems dar negalite paskaičiuoti.' },
@@ -306,7 +397,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'statusas',
     title: 'Pakeisti projekto būseną',
     trumpai: 'Iš projektų sąrašo arba pačiame projekte.',
-    grupe: 'Projekto valdymas',
     moduliai: ['projects'],
     zingsniai: [
       { img: 'i-statusas-1', title: 'Projektų sąraše spauskite būseną kortelės apačioje', text: 'Sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
@@ -319,7 +409,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'komentarai',
     title: 'Palikti komentarą ir įkelti failus',
     trumpai: 'Pastabos ir nuotraukos, kurias mato visi, kas dirba prie projekto.',
-    grupe: 'Projekto valdymas',
     moduliai: ['files', 'projects'],
     zingsniai: [
       projektasBerzu,
@@ -334,7 +423,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'sutartis',
     title: 'Sudaryti ir išsiųsti sutartį',
     trumpai: 'Klientas, kaina ir specifikacija ateina iš projekto.',
-    grupe: 'Projekto valdymas',
     moduliai: ['contracts'],
     zingsniai: [
       adminNustatymai2,
@@ -356,7 +444,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'saskaita',
     title: 'Išrašyti sąskaitą',
     trumpai: 'Pirma išankstinė avansui, paskui iš jos – galutinė PVM sąskaita.',
-    grupe: 'Projekto valdymas',
     moduliai: ['invoices'],
     zingsniai: [
       projektasAzuolu,
@@ -377,7 +464,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'avansas',
     title: 'Pažymėti gautą avansą',
     trumpai: 'Klientas sumokėjo: įrašote sumą, ir projektas patvirtintas.',
-    grupe: 'Projekto valdymas',
     moduliai: ['projects'],
     zingsniai: [
       projektasAzuolu,
@@ -392,7 +478,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'medziagos',
     title: 'Užsakyti medžiagas iš tiekėjo',
     trumpai: 'Pažymite sąmatos eilutes, o laišką tiekėjui sistema parašo pati.',
-    grupe: 'Projekto valdymas',
     moduliai: ['orders', 'suppliers'],
     zingsniai: [
       projektasAzuolu,
@@ -409,7 +494,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoru-uzsakymas',
     title: 'Užsakyti tvorą iš MTSoft',
     trumpai: 'Tvora iš sąmatos nukeliauja tiesiai gamintojui.',
-    grupe: 'Projekto valdymas',
     moduliai: ['fenceorders'],
     zingsniai: [
       projektasPusu,
@@ -430,7 +514,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'vartu-gamintojas',
     title: 'Nurodyti vartų gamintoją',
     trumpai: 'Kad visi žinotų, kas gamina šio projekto vartus.',
-    grupe: 'Projekto valdymas',
     moduliai: ['projects', 'suppliers'],
     zingsniai: [
       projektasBerzu,
@@ -444,7 +527,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'pridavimas',
     title: 'Priduoti užbaigtą objektą',
     trumpai: 'Sąmata pagal faktą, galutiniai dokumentai ir laukimas, kol sumokės.',
-    grupe: 'Projekto valdymas',
     moduliai: ['projects', 'calculator', 'acts'],
     zingsniai: [
       { img: 'k-projektas-egliu', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
@@ -461,7 +543,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'aktas',
     title: 'Paruošti priėmimo aktą',
     trumpai: 'Baigus darbus: kas padaryta ir ar yra trūkumų.',
-    grupe: 'Projekto valdymas',
     moduliai: ['acts'],
     zingsniai: [
       projektasAzuolu,
@@ -479,7 +560,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'garantija',
     title: 'Išrašyti garantinį raštą',
     trumpai: 'Kiekvienai prekei – savas garantijos terminas.',
-    grupe: 'Projekto valdymas',
     moduliai: ['warranties'],
     zingsniai: [
       projektasAzuolu,
@@ -495,7 +575,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'buhalterei',
     title: 'Perduoti dokumentus buhalterei',
     trumpai: 'Vienas laiškas su viskuo, ko jai reikia sąskaitai išrašyti.',
-    grupe: 'Projekto valdymas',
     moduliai: ['accountant'],
     zingsniai: [
       adminNustatymai2,
@@ -514,7 +593,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'archyvas',
     title: 'Baigti užsakymą ir rasti jį vėliau',
     trumpai: 'Baigti projektai iškeliauja iš sąrašo, bet lieka archyve.',
-    grupe: 'Projekto valdymas',
     moduliai: ['projects'],
     zingsniai: [
       { img: 'k-projektas-statyb', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
@@ -526,13 +604,110 @@ export const instrukcijos: Instrukcija[] = [
     ],
     verta: ['Sutartys, sąskaitos ir aktai lieka, o nuotraukos ir failai po 30 dienų ištrinami.'],
   },
+  {
+    id: 'uzrasine',
+    title: 'Pasižymėti užrašinėje',
+    trumpai: 'Matavimai, pastabos ir pažadai klientui – prie pačio projekto.',
+    moduliai: ['projects'],
+    zingsniai: [
+      { img: 'k-projektas-1', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
+      { img: 'i-uzrasine-1', title: 'Spauskite „Užrašinė“', text: 'Mygtukas yra dalyje „Veiksmai“. Taškelis ant jo reiškia, kad jau yra užrašų.' },
+      { img: 'i-uzrasine-2', title: 'Rašykite, ką reikia prisiminti', text: 'Matavimai, pastabos, pažadai klientui. Išsaugoma savaime, net jei dingsta ryšys.' },
+      { img: 'i-uzrasine-3', title: 'Uždarykite langą', text: 'Užrašus matys visi, kas gali atidaryti projektą. Klientas jų nemato.' },
+    ],
+  },
+  {
+    id: 'vartai-ranka',
+    title: 'Nubraižyti vartus ranka',
+    trumpai: 'Kai automatinį brėžinį reikia papildyti savo profiliu ar užpildu.',
+    moduliai: ['gatedrawings'],
+    zingsniai: [
+      { img: 'k-projektas-1', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
+      { img: 'k-dok-1', title: 'Projekte išskleiskite „Dokumentai“', text: 'Ši juosta yra po kliento ir projekto duomenimis. Paspauskite ją, ir atsivers visi projekto dokumentai.' },
+      { img: 'k-dok-vartu-breziniai-1', title: 'Spauskite „Vartų brėžiniai“' },
+      { img: 'i-vartai-ranka-1', title: 'Spauskite „Braižyti vartus“' },
+      { img: 'i-vartai-ranka-2', title: 'Spauskite „Braižyti ranka“', text: 'Kai automatinio brėžinio neužtenka: nestandartinis užpildas ar papildomas profilis.' },
+      { img: 'i-vartai-ranka-3', title: 'Pasirinkite „Nuo esamo“', text: 'Pradėsite nuo jau nubraižytų vartų. „Tuščias lapas“ – viskas nuo nulio.' },
+      { img: 'i-vartai-ranka-4', title: 'Pasirinkite įrankį ir pieškite', text: '„Profilis“ prideda vamzdį: jo galai patys prikimba prie kampų. Yra ir linijos, matmenys, tekstas, vyriai.' },
+      { img: 'i-vartai-ranka-5', title: 'Suklydote? Grąžinkite žingsnį atgal', text: '„Automatinis“ atmeta viską, ką nupiešėte, ir grąžina sistemos nubraižytą vaizdą.' },
+      { img: 'i-vartai-ranka-6', title: 'Išsaugokite', text: 'Jūsų nupiešti profiliai patenka ir į pjaustymo sąrašą gamybai.' },
+    ],
+  },
+  {
+    id: 'dokumentas-keisti',
+    title: 'Pataisyti jau išsiųstą dokumentą',
+    trumpai: 'Pasikeitė kaina ar klaida pavardėje? Sugeneruojate iš naujo tuo pačiu numeriu.',
+    moduliai: ['contracts', 'acts', 'warranties'],
+    zingsniai: [
+      { img: 'k-projektas-2', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
+      { img: 'k-dok-2', title: 'Projekte išskleiskite „Dokumentai“', text: 'Ši juosta yra po kliento ir projekto duomenimis. Paspauskite ją, ir atsivers visi projekto dokumentai.' },
+      { img: 'k-dok-sutartis-2', title: 'Spauskite „Sutartis“' },
+      { img: 'i-dokumentas-keisti-1', title: 'Pasikeitus projektui prie dokumento atsiranda žyma', text: '„Nebeatitinka projekto“ reiškia, kad po dokumento sukūrimo pakeitėte kliento duomenis arba sąmatą.' },
+      { img: 'i-dokumentas-keisti-2', title: 'Spauskite „Generuoti iš naujo“', text: 'Numeris lieka tas pats.' },
+      { img: 'i-dokumentas-keisti-3', title: 'Spauskite „Užpildyti iš projekto“', text: 'Laukai atnaujinami pagal projektą. Jei reikia pataisyti tik vieną žodį, tiesiog pakeiskite jį ranka.' },
+      { img: 'i-dokumentas-keisti-4', title: 'Spauskite „Generuoti sutartį“', text: 'Senas PDF pakeičiamas nauju.' },
+      { img: 'i-dokumentas-keisti-5', title: 'Išsiųskite klientui iš naujo', text: 'Lygiai taip pat pataisomi aktas ir garantinis raštas.' },
+    ],
+  },
+  {
+    id: 'pvm-anuliuoti',
+    title: 'Anuliuoti PVM sąskaitą',
+    trumpai: 'Klaidinga sąskaita anuliuojama, o vietoj jos išrašoma nauja.',
+    moduliai: ['invoices'],
+    zingsniai: [
+      { img: 'k-projektas-4', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Projektų sąrašas atsidaro prisijungus arba per meniu „Projektai“.' },
+      { img: 'k-dok-4', title: 'Projekte išskleiskite „Dokumentai“', text: 'Ši juosta yra po kliento ir projekto duomenimis. Paspauskite ją, ir atsivers visi projekto dokumentai.' },
+      { img: 'k-dok-saskaita-faktura-4', title: 'Spauskite „Sąskaita faktūra“' },
+      { img: 'i-pvm-anuliuoti-1', title: 'Prie PVM sąskaitos spauskite „Anuliuoti“', text: 'Išrašytos PVM sąskaitos pataisyti nebegalima, todėl klaidinga anuliuojama.' },
+      { img: 'i-pvm-anuliuoti-2', title: 'Patvirtinkite', text: 'Numeris lieka užimtas, o ant sąskaitos atsiranda žyma „Anuliuota“.' },
+      { img: 'i-pvm-anuliuoti-3', title: 'Išrašykite naują' },
+    ],
+  },
+  {
+    id: 'papildoma-tvora',
+    title: 'Užsakyti tvorą papildomai',
+    trumpai: 'Pritrūko tarpo ar profilio, o užsakymas jau išsiųstas.',
+    moduliai: ['fenceorders'],
+    zingsniai: [
+      meniuUzsakymai,
+      { img: 'i-papildoma-tvora-1', title: 'Atidarykite užsakymą' },
+      { img: 'i-papildoma-tvora-2', title: 'Spauskite „Užsakyti papildomai“', text: 'Mygtukas atsiranda, kai tvora jau užsakyta.' },
+      { img: 'i-papildoma-tvora-3', title: 'Jei trūksta tvoros, įrašykite jos matmenis', text: 'Jei tvoros nereikia, šią dalį palikite tuščią.' },
+      { img: 'i-papildoma-tvora-4', title: 'Pridėkite trūkstamas medžiagas', text: 'Apkaustus, profilius ar nestandartinius lankstinius. Nebaigtą užsakymą galite tęsti vėliau.' },
+      { img: 'i-papildoma-tvora-5', title: 'Spauskite „Užsakyti papildomai“', text: 'Tik tada užsakymas išsiunčiamas gamintojui.' },
+    ],
+  },
+  {
+    id: 'vartu-uzpildas',
+    title: 'Užsakyti vartų užpildą',
+    trumpai: 'Matmenys paimami iš vartų brėžinio, elementai suskaičiuojami patys.',
+    moduliai: ['fenceorders', 'gatedrawings'],
+    zingsniai: [
+      meniuUzsakymai,
+      { img: 'i-vartu-uzpildas-1', title: 'Atidarykite užsakymą' },
+      { img: 'i-vartu-uzpildas-2', title: 'Spauskite „Vartų užpildas“', text: 'Prieš tai projekte turi būti nubraižyti ir išsaugoti vartai.' },
+      { img: 'i-vartu-uzpildas-3', title: 'Patikrinkite angas ir spalvą', text: 'Matmenys paimti iš vartų brėžinio, elementų kiekis suskaičiuotas. Viską galima pataisyti.' },
+      { img: 'i-vartu-uzpildas-4', title: 'Spauskite „Pridėti prie užsakymo“', text: 'Jei tvora jau užsakyta, mygtukas vadinsis „Užsakyti užpildą“ ir užpildas bus užsakytas iškart.' },
+    ],
+  },
+  {
+    id: 'tiekejo-uzsakymai',
+    title: 'Tiekėjui: pažymėti, kas pristatyta',
+    trumpai: 'Ką savo paskyroje mato tiekėjas ir ką jis turi daryti.',
+    moduliai: ['orders', 'suppliers'],
+    zingsniai: [
+      { img: 'i-tiekejo-uzsakymai-1', title: 'Prisijunkite ir atidarykite užsakymą', text: 'Tiekėjas mato tik jam skirtus užsakymus, be kainų ir be kitų gavėjų.' },
+      { img: 'i-tiekejo-uzsakymai-2', title: 'Pažiūrėkite, iki kada ir kur pristatyti' },
+      { img: 'i-tiekejo-uzsakymai-3', title: 'Pažymėkite, kas jau padaryta', text: '„Užsakyta“, „Sandėlyje“, „Pristatyta“ – prie kiekvienos medžiagos. Užsakovas tai mato iš karto.' },
+    ],
+    verta: ['Tiekėjo paskyros el. paštas turi sutapti su adresu, kuriuo siunčiate užsakymus.'],
+  },
 
   // ——— Grafikas
   {
     id: 'grafiko-stulpeliai',
     title: 'Pasiruošti grafiką',
     trumpai: 'Kiekvienai brigadai – savas stulpelis. Tai daroma vieną kartą.',
-    grupe: 'Grafikas',
     moduliai: ['schedule', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -550,7 +725,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'grafikas',
     title: 'Suplanuoti darbus brigadoms',
     trumpai: 'Įdedate darbą į dieną, ir brigada jį mato telefone.',
-    grupe: 'Grafikas',
     moduliai: ['schedule', 'installation'],
     zingsniai: [
       meniuGrafikas,
@@ -565,7 +739,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'grafiko-komentarai',
     title: 'Palikti komentarą grafike',
     trumpai: 'Trumpa pastaba brigadai prie konkrečios dienos.',
-    grupe: 'Grafikas',
     moduliai: ['schedule'],
     zingsniai: [
       meniuGrafikas,
@@ -580,7 +753,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'grafiko-darbai',
     title: 'Atidaryti arba išimti darbą iš grafiko',
     trumpai: 'Trys taškai prie darbo: projektas, gamyba, ištrynimas.',
-    grupe: 'Grafikas',
     moduliai: ['schedule'],
     zingsniai: [
       meniuGrafikas,
@@ -596,7 +768,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoros',
     title: 'Perduoti tvorą į gamybą',
     trumpai: 'Iš sąmatos į gamybą: sutvarkote objektą pagal faktą ir tik tada paleidžiate.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction'],
     zingsniai: [
       { img: 'k-projektas-3', title: 'Projektų sąraše paspauskite projekto adresą', text: 'Sąrašas atsidaro prisijungus arba per meniu „Projektai“. Projektą atidarysite ir kortelėje paspaudę tris taškus, tada „Peržiūrėti“.' },
@@ -621,7 +792,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'gamybos-zymejimas',
     title: 'Dirbti prie staklių ir žymėti, kas pagaminta',
     trumpai: 'Gamybos darbuotojui prie staklių: pasirenkate stakles ir įrašote skaičių.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction', 'workshop'],
     zingsniai: [
       { img: 'cechas-1', title: 'Prisijunkite planšetėje ir pasirinkite užsakymą', text: 'Gamybos sąrašas atsidaro pats, kitu atveju meniu spauskite „Gamyba“. Žalias stulpelis – tai, ką reikia gaminti dabar.' },
@@ -639,7 +809,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoros-tarpas',
     title: 'Pridėti tarpą arba jo negaminti',
     trumpai: 'Kai objekte kas nors pasikeičia jau pradėjus gaminti.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction'],
     zingsniai: [
       { img: 'k-meniu-gamyba', title: 'Meniu viršuje spauskite „Gamyba“' },
@@ -655,7 +824,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoros-isvezti',
     title: 'Išvežti pagamintą tvorą',
     trumpai: 'Sandėlininkui ir vairuotojui: kas jau pagaminta ir ką galima krauti.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction', 'warehouse'],
     zingsniai: [
       { img: 'k-tel-meniu-saule', title: 'Atidarykite meniu' },
@@ -670,7 +838,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoros-perskaiciuoti',
     title: 'Pataisyti pasiūlymą pagal tai, kas pagaminta',
     trumpai: 'Kai gamyboje išėjo kitaip nei sąmatoje: palyginate ir atnaujinate sumą.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction', 'calculator'],
     zingsniai: [
       { img: 'k-meniu-gamyba', title: 'Meniu viršuje spauskite „Gamyba“' },
@@ -686,7 +853,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoros-be-projekto',
     title: 'Sukurti gamybos užsakymą be projekto',
     trumpai: 'Kai reikia pagaminti kelias detales, o sąmatos nėra.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction'],
     zingsniai: [
       { img: 'k-meniu-gamyba', title: 'Meniu viršuje spauskite „Gamyba“' },
@@ -699,7 +865,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'lankstinys',
     title: 'Nubraižyti lankstinį',
     trumpai: 'Skardos profilis su kampais, išklotine ir erdviniu vaizdu.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['blueprints'],
     zingsniai: [
       adminNustatymai,
@@ -711,12 +876,12 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'lankstinys-5', title: 'Išsaugokite' },
       { img: 'lankstinys-6', title: 'Brėžinys – bibliotekoje', text: 'Kai gamyboje bus detalė tokiu pačiu pavadinimu, brėžinys prisisegs pats.' },
     ],
+    verta: ['Turite gatavą brėžinį? Jį galima tiesiog įkelti, braižyti iš naujo nereikia.'],
   },
   {
     id: 'skarda',
     title: 'Pasitikrinti, ar užteks skardos',
     trumpai: 'Kiek kiekvienos spalvos reikia visiems užsakymams ir ko trūksta.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['sheetstock'],
     zingsniai: [
       kitaAtaskaitos,
@@ -731,7 +896,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'ekranas',
     title: 'Įjungti gamybos ekraną',
     trumpai: 'Televizorius gamyboje: laikas, pertraukos ir pamainos tikslai.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['workshop'],
     zingsniai: [
       adminNustatymai,
@@ -749,7 +913,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tvoros-taisykles',
     title: 'Nustatyti, kaip detalės patenka į pasiūlymą',
     trumpai: 'Kad perskaičiuojant pagal gamybą kiekviena detalė atsidurtų savo eilutėje.',
-    grupe: 'Tvorų gamyba',
     moduliai: ['fenceproduction', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -765,7 +928,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'vartai',
     title: 'Nubraižyti vartus',
     trumpai: 'Brėžinys su matmenimis ir pjaustymo sąrašu iš tų pačių sąmatos skaičių.',
-    grupe: 'Vartų gamyba',
     moduliai: ['gatedrawings'],
     zingsniai: [
       projektasSodai,
@@ -777,7 +939,7 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'i-vartai-4', title: 'Matmenį keiskite tiesiog brėžinyje', text: 'Paspauskite skaičių ir įrašykite savo, milimetrais.' },
       { img: 'i-vartai-5', title: 'Pasižiūrėkite lapą', text: 'Jame visi vaizdai, matmenys ir pjaustymo sąrašas gamybai.' },
       { img: 'i-vartai-6', title: 'Išsaugokite ir uždarykite' },
-      { img: 'i-vartai-7', title: 'Išsiųskite klientui patvirtinti', text: 'Atidarykite projektą, „Dokumentai“ ir „Vartų brėžiniai“. Ten pat galima atsisiųsti PDF ir DXF failus.' },
+      { img: 'i-vartai-7', title: 'Išsiųskite klientui patvirtinti', text: 'Atidarykite projektą, „Dokumentai“ ir „Vartų brėžiniai“. Klientas patvirtina atsakydamas į laišką. Ten pat galima atsisiųsti PDF ir DXF failus.' },
     ],
     verta: ['Pakeitus vartus sąmatoje, brėžinio lange spauskite „Paimti iš projekto“.', 'Jei automatinio brėžinio neužtenka, yra „Braižyti ranka“.'],
   },
@@ -785,7 +947,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'vartai-gamyba',
     title: 'Perduoti vartus gamybai',
     trumpai: 'Gamybos darbuotojai gauna brėžinius, o jūs matote būseną.',
-    grupe: 'Vartų gamyba',
     moduliai: ['gateproduction', 'gatedrawings'],
     zingsniai: [
       projektasSodai,
@@ -801,7 +962,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'gamybos-darbuotojas',
     title: 'Dirbti vartų gamyboje',
     trumpai: 'Gamybos darbuotojui: užsakymas, brėžiniai ir būsena.',
-    grupe: 'Vartų gamyba',
     moduliai: ['gateproduction'],
     zingsniai: [
       { img: 'i-gamybos-darbuotojas-1', title: 'Prisijunkite ir atidarykite „Gamyba“', text: 'Darbuotojas mato tik savo langus. Kainų, kliento telefono ir el. pašto nėra.' },
@@ -817,7 +977,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'montuotojas',
     title: 'Dirbti objekte su telefonu',
     trumpai: 'Montuotojui: kur važiuoti, ką daryti ir kaip pažymėti, kad padaryta.',
-    grupe: 'Montavimas',
     moduliai: ['installation', 'schedule', 'programele'],
     zingsniai: [
       { img: 'i-montuotojas-1', title: 'Atidarykite „Grafikas“ ir paspauskite darbą', text: 'Rodomi tik jūsų brigados darbai.' },
@@ -833,7 +992,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'pelnas',
     title: 'Pasižiūrėti, kiek uždirbta',
     trumpai: 'Apyvarta, pelnas ir marža pagal mėnesį, vadybininką ar būseną.',
-    grupe: 'Vadovui',
     moduliai: ['reports'],
     zingsniai: [
       kitaAtaskaitos,
@@ -843,13 +1001,101 @@ export const instrukcijos: Instrukcija[] = [
     ],
     verta: ['Pelnas skaičiuojamas nuo tos sumos, dėl kurios susitarta, tai yra su nuolaida.'],
   },
+  {
+    id: 'gamybos-ataskaita',
+    title: 'Matyti, kiek pagaminta',
+    trumpai: 'Pagal žmogų, stakles ir dieną, kartu su tikslu ir broku.',
+    moduliai: ['workshop'],
+    zingsniai: [
+      kitaAtaskaitos,
+      { img: 'k-atask-gamyba', title: 'Pasirinkite skirtuką „Gamyba“', text: 'Jis atsidaro pirmas.' },
+      { img: 'i-gamybos-ataskaita-1', title: 'Pažiūrėkite, ar pasiektas tikslas', text: 'Kiekvienoms staklėms: kiek padaryta, koks tikslas ir kiek procentų. Toliau – brokas ir savikaina.' },
+      { img: 'i-gamybos-ataskaita-2', title: 'Pasirinkite laikotarpį', text: 'Metai, mėnuo ir diena. Mygtuku „Intervalas“ nurodysite bet kurias dvi datas.' },
+      { img: 'i-gamybos-ataskaita-3', title: 'Susiaurinkite iki žmogaus arba staklių' },
+      { img: 'i-gamybos-ataskaita-4', title: 'Peržiūrėkite įrašus', text: 'Kas, prie kurio užsakymo ir kiek padarė. Paspaudus akį rodoma išsamiau, „CSV“ atsisiunčia lentelę į „Excel“.' },
+    ],
+  },
+  {
+    id: 'prisijungimai',
+    title: 'Matyti, kas kiek dirbo',
+    trumpai: 'Prisijungimai prie staklių ir dirbtos valandos.',
+    moduliai: ['workshop'],
+    zingsniai: [
+      kitaAtaskaitos,
+      { img: 'k-atask-prisijungimai', title: 'Pasirinkite skirtuką „Gamybos prisijungimai“' },
+      { img: 'i-prisijungimai-1', title: 'Matote, kas dirbo ir kiek', text: 'Prisijungimo ir atsijungimo laikas kiekvienam žmogui. Pertraukos atimamos.' },
+      { img: 'i-prisijungimai-2', title: 'Po žmogumi – jo staklės ir užsakymas' },
+      { img: 'i-prisijungimai-3', title: 'Pasirinkite žmogų, stakles ar dieną', text: 'Pasirinkus mėnesį viršuje matysite, kiek iš viso valandų dirbta prie kiekvienų staklių.' },
+    ],
+  },
+  {
+    id: 'kpi-nustatymai',
+    title: 'Nustatyti KPI ir bonusus',
+    trumpai: 'Pamainos, tikslai, bonuso lygiai ir komandinis bonusas.',
+    moduliai: ['workshop', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-gamybos-ataskaitos', title: 'Kairėje spauskite „Gamybos ataskaitos“', text: 'Pirma sistema turi žinoti pamainų laiką ir tikslus.' },
+      { img: 'i-kpi-nustatymai-1', title: 'Suveskite pamainas ir dienos tikslus', text: 'Kada pamaina prasideda ir baigiasi, kiek metrų išpjauti, kiek lenkimų ir skylučių padaryti. Jei antros pamainos nėra, tikslus palikite 0.' },
+      { img: 'i-kpi-nustatymai-2', title: 'Nurodykite, kiek lenkimų turi gaminys', text: 'Sistema ieško žodžio gaminio pavadinime. Todėl „Eglė“ gauna 8 lenkimus, o „Koja“ – 2.' },
+      { img: 'k-nust-kpi', title: 'Kairėje spauskite „KPI ir bonusai“' },
+      { img: 'i-kpi-nustatymai-3', title: 'Nustatykite bonuso lygius', text: 'KPI – kiek procentų tikslo žmogus pasiekė. Kiekvienam lygiui įrašykite sumą, o žemiau – didžiausią bonusą žmogui per mėnesį.' },
+      { img: 'i-kpi-nustatymai-4', title: 'Nurodykite, kiek bonuso lieka esant brokui', text: 'Pavyzdžiui: iki 1 % broko lieka visas, iki 2 % – pusė, daugiau – nieko.' },
+      { img: 'i-kpi-nustatymai-5', title: 'Įrašykite komandinį bonusą', text: 'Jis mokamas visiems, kai pakankamai gerai dirba visa gamyba ir kiekviena darbo vieta.' },
+      { img: 'i-kpi-nustatymai-6', title: 'Surašykite prastovų priežastis', text: '„Mažina tikslą“ reiškia, kad už tokią prastovą žmogus nebaudžiamas.' },
+    ],
+  },
+  {
+    id: 'kpi-kasdien',
+    title: 'Naudoti KPI kasdien',
+    trumpai: 'Ryto prioritetai, neatvykimai, prastovos ir kiekvieno rezultatas.',
+    moduliai: ['workshop'],
+    zingsniai: [
+      kitaAtaskaitos,
+      ataskKpi,
+      { img: 'i-kpi-kasdien-1', title: 'Rytą perskaitykite „Ryto prioritetai“', text: 'Trumpai: ko trūksta ir ką verta spręsti pirmiausia.' },
+      { img: 'i-kpi-kasdien-2', title: 'Spauskite „Neatvykimai, prastovos, brokas“' },
+      { img: 'i-kpi-kasdien-3', title: 'Kas nors neatvyko? Spauskite „Pridėti“', text: 'Atostogos ir liga neįskaičiuojamos į reikalingas valandas, todėl bonuso nemažina.' },
+      { img: 'i-kpi-kasdien-4', title: 'Pasirinkite žmogų, dienas ir priežastį' },
+      { img: 'i-kpi-kasdien-5', title: 'Stovėjo staklės? Įrašykite prastovą' },
+      { img: 'i-kpi-kasdien-6', title: 'Nurodykite stakles, laiką ir priežastį', text: 'Laiką galima įrašyti nuo–iki arba tik minutėmis.' },
+      { img: 'i-kpi-kasdien-7', title: 'Pažiūrėkite, kaip sekasi kiekvienam', text: 'Skirtuke „Darbuotojai“ matote šiandienos, savaitės ir mėnesio KPI, broką ir bonusą. Paspaudus žmogų rodoma išsamiau.' },
+    ],
+  },
+  {
+    id: 'pajegumas',
+    title: 'Suplanuoti mėnesio pajėgumą',
+    trumpai: 'Kiek metrų, lenkimų ir skylučių planuojate padaryti kiekvieną dieną.',
+    moduliai: ['workshop'],
+    zingsniai: [
+      kitaAtaskaitos,
+      ataskKpi,
+      { img: 'i-pajegumas-0', title: 'Spauskite „Pajėgumo planas“' },
+      { img: 'i-pajegumas-1', title: 'Pasirinkite mėnesį' },
+      { img: 'i-pajegumas-2', title: 'Spauskite „Užpildyti pagal pamainų tikslus“', text: 'Tikslai iš nustatymų įrašomi į visas būsimas darbo dienas. Jau suvesti skaičiai lieka.' },
+      { img: 'i-pajegumas-3', title: 'Pataisykite dienas, kurios bus kitokios', text: 'Pavyzdžiui, kai dirbs tik vienos lenkimo staklės.' },
+      { img: 'i-pajegumas-4', title: 'Spauskite „Išsaugoti“', text: 'Prasidėjusios pamainos planą keičiant paprašoma nurodyti priežastį.' },
+    ],
+  },
+  {
+    id: 'menesis',
+    title: 'Uždaryti mėnesį',
+    trumpai: 'Patikrinate bonusus ir užfiksuojate, kad skaičiai nebesikeistų.',
+    moduliai: ['workshop'],
+    zingsniai: [
+      kitaAtaskaitos,
+      ataskKpi,
+      { img: 'i-menesis-0', title: 'Spauskite „Darbuotojai“' },
+      { img: 'i-menesis-1', title: 'Pasirinkite mėnesį ir patikrinkite bonusus', text: 'Kol mėnuo neuždarytas, skaičiai dar keičiasi.' },
+      { img: 'i-menesis-2', title: 'Spauskite „Uždaryti mėnesį“', text: 'Darykite tai išmokėję bonusus: KPI ir sumos užfiksuojamos ir nebesikeičia.' },
+    ],
+  },
 
   // ——— Dirbtinis intelektas
   {
     id: 'di-ijungti',
     title: 'Įjungti DI atsakymus',
     trumpai: 'Raktas, kanalai ir ką DI turi žinoti apie jūsų įmonę.',
-    grupe: 'Dirbtinis intelektas',
     moduliai: ['inbox'],
     zingsniai: [
       adminNustatymai,
@@ -864,7 +1110,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'di-atsakymas',
     title: 'Atsakyti klientui su DI',
     trumpai: 'DI paruošia atsakymą ir sąmatą, o jūs patikrinate ir siunčiate.',
-    grupe: 'Dirbtinis intelektas',
     moduliai: ['inbox'],
     zingsniai: [
       { img: 'i-di-atsakymas-1', title: 'Meniu viršuje spauskite „Užklausos“', text: 'Čia suplaukia laiškai, „Facebook“ formos ir žinutės, tinklapio pokalbiai.' },
@@ -882,7 +1127,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'tinklapis',
     title: 'Pakeisti tekstą tinklapyje',
     trumpai: 'Redaguojate ir šalia matote tikrą tinklapį.',
-    grupe: 'Tinklapis',
     moduliai: ['website'],
     zingsniai: [
       adminTinklapis,
@@ -891,12 +1135,12 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'tinklapis-3', title: 'Pasitikrinkite telefono vaizdą' },
       { img: 'tinklapis-4', title: 'Spauskite „Skelbti“', text: 'Tinklapyje pakeitimas matomas maždaug po minutės.' },
     ],
+    verta: ['Mygtuke „SEO ir adresas“ įrašykite, kaip puslapis vadinsis „Google“ paieškoje.'],
   },
   {
     id: 'straipsnis',
     title: 'Parašyti straipsnį',
     trumpai: 'Naujas straipsnis su viršeliu ir aprašymu paieškai.',
-    grupe: 'Tinklapis',
     moduliai: ['website'],
     zingsniai: [
       adminTinklapis,
@@ -913,7 +1157,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'versijos',
     title: 'Grąžinti ankstesnį tinklapio variantą',
     trumpai: 'Paskelbėte ne tai? Grįžtate vienu paspaudimu.',
-    grupe: 'Tinklapis',
     moduliai: ['website'],
     zingsniai: [
       adminTinklapis,
@@ -922,18 +1165,104 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'versijos-3', title: 'Patikrinkite ir paskelbkite', text: 'Grąžintas variantas pirma tampa juodraščiu, tad netyčia nieko nesugadinsite.' },
     ],
   },
+  {
+    id: 'puslapis',
+    title: 'Sukurti naują puslapį',
+    trumpai: 'Sudedate iš paruoštų blokų ir iškart matote, kaip atrodys.',
+    moduliai: ['website'],
+    zingsniai: [
+      adminTinklapis,
+      { img: 'i-puslapis-1', title: 'Kairėje spauskite „Naujas puslapis“' },
+      { img: 'i-puslapis-2', title: 'Įrašykite pavadinimą ir spauskite „Sukurti“', text: 'Iš pavadinimo padaromas ir puslapio adresas. Lankytojai puslapio dar nemato.' },
+      { img: 'i-puslapis-3', title: 'Spauskite „Pridėti bloką“', text: 'Puslapis sudedamas iš blokų: antraštės, teksto, nuotraukų, atsiliepimų, klausimų ir kitų.' },
+      { img: 'i-puslapis-4', title: 'Pasirinkite, ko reikia', text: 'Prie kiekvieno bloko parašyta, kas jame bus.' },
+      { img: 'i-puslapis-5', title: 'Užpildykite bloko laukus', text: 'Dešinėje iškart matote, kaip atrodys tinklapyje.' },
+      { img: 'i-puslapis-6', title: 'Sukeiskite blokus vietomis', text: 'Suimkite už taškelių ir nutempkite aukštyn arba žemyn.' },
+      { img: 'i-puslapis-7', title: 'Spauskite „Skelbti“', text: 'Tinklapyje puslapis atsiranda maždaug po minutės. Kad jį rastų, pridėkite jį ir į meniu.' },
+    ],
+  },
+  {
+    id: 'puslapis-paslepti',
+    title: 'Paslėpti arba ištrinti puslapį',
+    trumpai: 'Ir kaip ištrintą sugrąžinti.',
+    moduliai: ['website'],
+    zingsniai: [
+      adminTinklapis,
+      { img: 'i-puslapis-paslepti-1', title: 'Paspauskite akį prie puslapio', text: 'Puslapis dingsta iš tinklapio, bet lieka čia. Paspaudus dar kartą, jis vėl rodomas.' },
+      { img: 'i-puslapis-paslepti-2', title: 'Nebereikalingą puslapį ištrinkite', text: 'Atidarykite puslapį ir po jo blokais spauskite „Ištrinti puslapį“.' },
+      { img: 'i-puslapis-paslepti-3', title: 'Apsigalvojote? Išskleiskite „Ištrinti“ ir spauskite „Grąžinti“', text: 'Sąrašas yra kairėje, po visais puslapiais.' },
+    ],
+  },
+  {
+    id: 'tinklapio-isvaizda',
+    title: 'Pakeisti logotipą, spalvas ir meniu',
+    trumpai: 'Viso tinklapio išvaizda viename lange.',
+    moduliai: ['website'],
+    zingsniai: [
+      adminTinklapis,
+      { img: 'k-tinkl-isvaizda', title: 'Pasirinkite skirtuką „Išvaizda ir meniu“' },
+      { img: 'i-tinklapio-isvaizda-1', title: 'Įkelkite logotipą', text: 'Kol jo nėra, viršuje rodomas įmonės pavadinimas.' },
+      { img: 'i-tinklapio-isvaizda-2', title: 'Pasirinkite pagrindinę spalvą', text: 'Ja nuspalvinami mygtukai, ikonos ir nuorodos.' },
+      { img: 'i-tinklapio-isvaizda-3', title: 'Pasirinkite šriftus ir kampus', text: 'Peržiūroje dešinėje pasikeičia iš karto.' },
+      { img: 'i-tinklapio-isvaizda-4', title: 'Kairėje spauskite „Meniu“' },
+      { img: 'i-tinklapio-isvaizda-5', title: 'Sudėliokite meniu', text: 'Pridėkite naują puslapį, pakeiskite pavadinimą arba eilę.' },
+      { img: 'i-tinklapio-isvaizda-6', title: 'Spauskite „Skelbti“', text: 'Iki tol pakeitimus matote tik jūs.' },
+    ],
+  },
+  {
+    id: 'tinklapio-duomenys',
+    title: 'Pakeisti kontaktus ir skelbimą',
+    trumpai: 'Darbo laikas, skelbimo juosta, nuotrauka nuorodoms ir slapukai.',
+    moduliai: ['website'],
+    zingsniai: [
+      adminTinklapis,
+      { img: 'k-tinkl-duomenys', title: 'Pasirinkite skirtuką „Įmonės duomenys“' },
+      { img: 'i-tinklapio-duomenys-1', title: 'Pataisykite kontaktus ir darbo laiką', text: 'Jie pasikeičia visur: viršuje, apačioje ir puslapyje „Kontaktai“. Žemėlapis rodomas pagal adresą.' },
+      { img: 'i-tinklapio-duomenys-2', title: 'Kairėje spauskite „Skelbimas ir dalijimasis“' },
+      { img: 'i-tinklapio-duomenys-3', title: 'Parašykite skelbimą', text: 'Jis rodomas juostoje tinklapio viršuje. Ištrynus tekstą, juosta dingsta.' },
+      { img: 'i-tinklapio-duomenys-4', title: 'Įkelkite nuotrauką nuorodoms', text: 'Ją žmonės mato, kai jūsų tinklapio nuoroda siunčiama per „Messenger“ ar „Facebook“.' },
+      { img: 'i-tinklapio-duomenys-5', title: 'Skiltyje „Slapukų juosta“ pakeiskite jos tekstą' },
+      { img: 'i-tinklapio-duomenys-6', title: 'Spauskite „Skelbti“' },
+    ],
+  },
+  {
+    id: 'galerija',
+    title: 'Įkelti darbų nuotraukas ir tvoras',
+    trumpai: 'Tinklapio galerija ir tvoros, kurias lankytojas mato skaičiuoklėje.',
+    moduliai: ['site'],
+    zingsniai: [
+      { img: 'k-admin-tinklapis', title: 'Atidarykite „Tinklapis“', text: 'Meniu viršuje spauskite „Admin“, tada „Tinklapis“.' },
+      { img: 'i-galerija-1', title: 'Pasirinkite „Galerija ir tvoros“' },
+      { img: 'i-galerija-2', title: 'Spauskite „Pridėti“', text: 'Viršuje pasirinkite, kur dėsite: galerijos, paramos ar vartų nuotraukos.' },
+      { img: 'i-galerija-3', title: 'Įkelkite nuotrauką ir parašykite pavadinimą', text: 'Aprašymas lietuviškai ir angliškai padeda žmonėms rasti puslapį per paiešką.' },
+      { img: 'i-galerija-4', title: 'Spauskite „Išsaugoti“' },
+      { img: 'i-galerija-5', title: 'Tvorą įjunkite skirtuke „Tvoros“', text: 'Prie tvoros spauskite „Redaguoti“.' },
+      { img: 'i-galerija-6', title: 'Įjunkite „Rodyti tinklapyje“', text: 'Tvora atsiras tinklapyje ir jo skaičiuoklėje. Kaina imama iš jūsų kainyno.' },
+    ],
+  },
+  {
+    id: 'lankytojai',
+    title: 'Matyti, kiek žmonių apsilanko',
+    trumpai: 'Lankytojai, puslapiai ir iš kur žmonės ateina.',
+    moduliai: ['website'],
+    zingsniai: [
+      adminTinklapis,
+      { img: 'k-tinkl-statistika', title: 'Pasirinkite skirtuką „Statistika“' },
+      { img: 'i-lankytojai-1', title: 'Pažiūrėkite, kiek žmonių apsilanko', text: 'Paskutinės 90 dienų. Paieškos robotai neskaičiuojami.' },
+      { img: 'i-lankytojai-2', title: 'Kur ateina ir iš kur', text: 'Kurį puslapį žmonės atidaro pirmą ir kas juos atveda: „Google“, „Facebook“ ar kitas tinklapis.' },
+    ],
+  },
 
   // ——— Nustatymai
   {
     id: 'teises',
     title: 'Nustatyti, ką kas mato',
     trumpai: 'Teisės duodamos ne kiekvienam žmogui atskirai, o paskyros tipui.',
-    grupe: 'Nustatymai',
     moduliai: ['vartotojai'],
     zingsniai: [
       adminNustatymai,
       { img: 'k-nust-teises', title: 'Kairėje spauskite „Teisės“', text: 'Čia nusprendžiama, kuriuos langus mato kiekvienas paskyros tipas.' },
-      { img: 'i-teises-1', title: 'Suraskite paskyros tipą', text: 'Vadybininkas, darbuotojas, gamyba, montavimas. Administratorius visada mato viską.' },
+      { img: 'i-teises-1', title: 'Suraskite paskyros tipą', text: '„Vadybininkas“, „Gamyba“, „Montavimas“, „Sandėlys“ ir kiti. Administratorius visada mato viską.' },
       { img: 'i-teises-2', title: 'Pažymėkite, ką jis gali atidaryti', text: 'Išsaugoma iškart. Nepažymėto lango darbuotojas meniu nemato.' },
       { img: 'i-teises-3', title: 'Prireikus sukurkite savo tipą', text: 'Dalyje „Paskyrų tipai“ įrašykite pavadinimą, spauskite „Pridėti“ ir viršuje pažymėkite jo teises.' },
     ],
@@ -943,7 +1272,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'saugumas',
     title: 'Sustiprinti prisijungimų apsaugą',
     trumpai: 'Kodas naujam įrenginiui ir kas gali registruotis.',
-    grupe: 'Nustatymai',
     moduliai: ['prisijungimas', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -957,7 +1285,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'isvaizda',
     title: 'Pasirinkti įmonės spalvą',
     trumpai: 'Pasiūlymai, dokumentai ir programa – jūsų spalva.',
-    grupe: 'Nustatymai',
     moduliai: ['nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -970,7 +1297,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'vienetai',
     title: 'Pasirinkti matavimo vienetus',
     trumpai: 'Milimetrai arba centimetrai visoje sistemoje.',
-    grupe: 'Nustatymai',
     moduliai: ['nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -983,7 +1309,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'kainos',
     title: 'Pakeisti prekės ar darbo kainą',
     trumpai: 'Įrašote savikainą ir maržą, o kainas sistema paskaičiuoja.',
-    grupe: 'Nustatymai',
     moduliai: ['calculator'],
     zingsniai: [
       { img: 'k-kita-kainos', title: 'Atidarykite „Kainos“', text: 'Meniu viršuje spauskite „Kita“, tada „Kainos“.' },
@@ -999,7 +1324,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'nauja-tvora',
     title: 'Pridėti naują tvoros tipą',
     trumpai: 'Matmenys, kainos ir vieta skaičiuoklės sąraše.',
-    grupe: 'Nustatymai',
     moduliai: ['calculator', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1021,7 +1345,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'skardos',
     title: 'Susitvarkyti skardas ir jų kainas',
     trumpai: 'Skardų pavadinimai, spalvos ir perskaičiavimas pabrangus.',
-    grupe: 'Nustatymai',
     moduliai: ['calculator', 'sheetmetal'],
     zingsniai: [
       adminNustatymai,
@@ -1037,7 +1360,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'vartu-kainos',
     title: 'Pakeisti vartų kainas',
     trumpai: 'Rėmas ir montavimas kiekvienam vartų dydžiui.',
-    grupe: 'Nustatymai',
     moduliai: ['calculator', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1053,7 +1375,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'automatikos-nustatymai',
     title: 'Pridėti vartų automatiką',
     trumpai: 'Modelis, kainos ir specifikacija pasiūlymui.',
-    grupe: 'Nustatymai',
     moduliai: ['calculator', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1070,7 +1391,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'skaiciuokles-prekes',
     title: 'Susieti skaičiuoklę su kainynu',
     trumpai: 'Kurią prekę ar darbą skaičiuoklė įrašo į sąmatą.',
-    grupe: 'Nustatymai',
     moduliai: ['calculator', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1086,7 +1406,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'pasirinkimai',
     title: 'Pakeisti sąrašus: spalvas, šaltinius, būsenas',
     trumpai: 'Viskas, ką renkatės iš sąrašo, papildoma čia.',
-    grupe: 'Nustatymai',
     moduliai: ['nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1102,7 +1421,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'sutarciu-nustatymai',
     title: 'Paruošti sutarčių nustatymus',
     trumpai: 'Numeriai, terminai, garantija ir kas pasirašo.',
-    grupe: 'Nustatymai',
     moduliai: ['contracts', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1117,7 +1435,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'saskaitu-numeriai',
     title: 'Nustatyti sąskaitų numerius',
     trumpai: 'Serija ir numeris, nuo kurio tęsti.',
-    grupe: 'Nustatymai',
     moduliai: ['invoices', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1131,7 +1448,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'garantijos-terminas',
     title: 'Nustatyti garantijos terminą',
     trumpai: 'Kiek metų siūlyti garantiniame rašte.',
-    grupe: 'Nustatymai',
     moduliai: ['warranties', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1144,7 +1460,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'vartu-breziniu-nustatymai',
     title: 'Pritaikyti vartų brėžinius savo gamybai',
     trumpai: 'Profiliai, tarpai ir atsvara, pagal kuriuos braižoma.',
-    grupe: 'Nustatymai',
     moduliai: ['gatedrawings', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1158,7 +1473,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'mtsoft',
     title: 'Prijungti tvorų gamintoją',
     trumpai: 'Adresas ir raktas, kad tvoras užsakytumėte iš projekto.',
-    grupe: 'Nustatymai',
     moduliai: ['fenceorders', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1171,7 +1485,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'pagalba',
     title: 'Leisti man prisijungti ir padėti',
     trumpai: 'Laikina prieiga, kai kas nors neaišku ar neveikia.',
-    grupe: 'Nustatymai',
     moduliai: ['nustatymai'],
     zingsniai: [
       adminNustatymai,
@@ -1180,13 +1493,60 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'i-pagalba-2', title: 'Spauskite „Leisti pagalbą“', text: 'Pagalbos paskyra negali keisti vartotojų, teisių ir įmonės rekvizitų. Prieigą bet kada galima atšaukti.' },
     ],
   },
+  {
+    id: 'zaliuziu-nustatymai',
+    title: 'Suvesti žaliuzes ir jų laikiklius',
+    trumpai: 'Vieną kartą, kad skaičiuoklė žaliuzes skaičiuotų pati.',
+    moduliai: ['blinds', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-zaliuzes', title: 'Kairėje spauskite „Žaliuzės“' },
+      { img: 'i-zaliuziu-nustatymai-1', title: 'Spauskite „Pridėti žaliuzes“' },
+      { img: 'i-zaliuziu-nustatymai-2', title: 'Įrašykite pavadinimą ir metro kainą', text: 'Žingsnis – kiek aukščio uždengia viena žaliuzė. Išsaugoma savaime.' },
+      { img: 'k-nust-zaliuziu-nustatymai', title: 'Kairėje spauskite „Žaliuzių nustatymai“' },
+      { img: 'i-zaliuziu-nustatymai-3', title: 'Suveskite laikiklius ir jų ilgius', text: 'Spauskite „Pridėti laikiklį“ ir pasirinkite prekę iš kainyno.' },
+      { img: 'i-zaliuziu-nustatymai-4', title: 'Parinkite profilius ir montavimo darbą', text: 'Jie į sąmatą įrašomi patys. Kiti dydžiai jau nustatyti, keiskite tik jei jūsų žaliuzės kitokios.' },
+      { img: 'i-zaliuziu-nustatymai-5', title: 'Pasitikrinkite, kokie laikikliai bus parinkti', text: 'Įrašykite angos aukštį, ir parodomas laikiklių derinys.' },
+    ],
+  },
+  {
+    id: 'saules-nustatymai',
+    title: 'Pritaikyti saulės skaičiuoklę',
+    trumpai: 'Numatytieji pasirinkimai, detalės ir darbai, kuriuos ji prideda pati.',
+    moduliai: ['solar', 'nustatymai'],
+    zingsniai: [
+      { img: 'ks-admin-nustatymai', title: 'Atidarykite nustatymus', text: 'Meniu viršuje spauskite „Admin“, tada „Nustatymai“. Šį meniu mato tik administratorius.' },
+      { img: 'ks-nust-skaiciuokle', title: 'Kairėje spauskite „Skaičiuoklė“' },
+      { img: 'i-saules-nustatymai-1', title: 'Nurodykite numatytuosius pasirinkimus', text: 'Tuo bus užpildytas kiekvienas naujas skaičiavimas: paslaugos, stogo danga, įvadas, trasos.' },
+      { img: 'i-saules-nustatymai-2', title: 'Kiekvienai pozicijai parinkite prekę iš kainyno', text: 'Tai tvirtinimas, kabeliai, jungtys ir darbai, kuriuos skaičiuoklė prideda pati. Pozicija be prekės į sąmatą nepateks.' },
+      { img: 'i-saules-nustatymai-3', title: 'Trūkstamus darbus sukurkite vienu mygtuku', text: 'Jie atsiras kainyne, liks įrašyti kainas.' },
+      { img: 'i-saules-nustatymai-4', title: 'Jei reikia, pakeiskite skaičiavimo parametrus', text: 'Kiek kWh pagamina 1 kWp, tvirtinimo žingsnį, į kainą įskaičiuotus kabelio metrus.' },
+      { img: 'i-saules-nustatymai-5', title: 'Spauskite „Išsaugoti“', text: '„Numatytieji“ grąžina pradines reikšmes.' },
+    ],
+  },
+  {
+    id: 'facebook-nustatymai',
+    title: 'Nustatyti „Facebook“ įrašus',
+    trumpai: 'Nuotraukos iš „Google Drive“, savaitinis įrašas ir ką DI turi žinoti.',
+    moduliai: ['fbposts', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-facebook-irasai', title: 'Kairėje spauskite „Facebook įrašai“' },
+      { img: 'i-facebook-nustatymai-1', title: 'Įkelkite „Google“ roboto rakto failą', text: 'Failą vieną kartą sukuria tas, kas tvarko įmonės „Google Cloud“ paskyrą. Be „Drive“ nuotraukas galima įkelti ir ranka.' },
+      { img: 'i-facebook-nustatymai-2', title: 'Su šiuo adresu pasidalinkite nuotraukų aplanku', text: '„Google Drive“ aplanką bendrinkite kaip žiūrėtojui („Viewer“). Poaplankiai gali būti pagal gaminį.' },
+      { img: 'i-facebook-nustatymai-3', title: 'Įklijuokite aplanko nuorodą' },
+      { img: 'i-facebook-nustatymai-4', title: 'Jei norite, įjunkite savaitinį įrašą', text: 'Pasirinktą dieną DI paruošia variantus. Paskelbiate vis tiek patys.' },
+      { img: 'i-facebook-nustatymai-5', title: 'Parašykite apie įmonę', text: 'Kainų, nuolaidų ir terminų DI neišgalvoja: rašo tik tai, ką nurodote čia arba temoje.' },
+      { img: 'i-facebook-nustatymai-6', title: 'Spauskite „Išsaugoti“', text: 'Tada „Tikrinti“ parodys, kiek nuotraukų rasta aplanke.' },
+    ],
+    verta: ['„Claude“ ir „Facebook“ raktai įrašomi skiltyje „Užklausos“.'],
+  },
 
   // ——— Papildomi moduliai
   {
     id: 'uzklausa',
     title: 'Užrašyti užklausą ir paversti ją projektu',
     trumpai: 'Klientas paskambino: užrašote, atsakote ir sukuriate projektą.',
-    grupe: 'Papildomi moduliai',
     moduliai: ['inquiries', 'projects'],
     zingsniai: [
       { img: 'k-kita-uzklausos', title: 'Atidarykite „Užklausos“', text: 'Meniu viršuje spauskite „Kita“, tada „Užklausos“.' },
@@ -1201,11 +1561,10 @@ export const instrukcijos: Instrukcija[] = [
     id: 'lazeris',
     title: 'Suvesti matavimus lazeriu',
     trumpai: 'Matuojate objekte, o skaičiai iš karto virsta sąmatos eilutėmis.',
-    grupe: 'Papildomi moduliai',
     moduliai: ['laser', 'calculator', 'programele'],
     zingsniai: [
       { img: 'k-tel-naujas', title: 'Projektų sąraše spauskite „Naujas projektas“', text: 'Sąrašas atsidaro prisijungus.' },
-      { img: 'lazeris-1', title: 'Tvoros skaičiuoklėje spauskite „Iš lazerio“', text: 'Jei jūsų įmonė turi savo telefono programėlę, čia pat per „Bluetooth“ prijungiamas „Bosch“ matuoklis.' },
+      { img: 'lazeris-1', title: 'Tvoros skaičiuoklėje spauskite „Iš lazerio“', text: 'Jei jūsų įmonė turi savo telefono programėlę, čia pat prijungiamas „Bosch“ matuoklis: kaip, parodyta atskiroje instrukcijoje.' },
       { img: 'lazeris-2', title: 'Matuokite ir rašykite trumpas komandas', text: '„p“ – priekis, „k“ – kairė, „ba.1.5“ – visų tarpų aukštis, „ral.7016“ – spalva, „v.4“ – 4 metrų vartai. Skaičius – tarpo ilgis.' },
       { img: 'lazeris-3', title: 'Spauskite „Įkelti matavimus“' },
       { img: 'lazeris-4', title: 'Kortelės jau užpildytos', text: 'Lieka paspausti „Skaičiuoti sąmatą“.' },
@@ -1216,7 +1575,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'saule',
     title: 'Paskaičiuoti saulės elektrinę',
     trumpai: 'Iš metinio suvartojimo – visa įranga, tvirtinimas, darbai ir kaina.',
-    grupe: 'Papildomi moduliai',
     moduliai: ['solar'],
     zingsniai: [
       { img: 'saule-1', title: 'Spauskite „Naujas projektas“', text: 'Prisijungus atsidaro projektų sąrašas, mygtukas – viršuje dešinėje. Iš kito lango į sąrašą grįšite per meniu „Projektai“.' },
@@ -1228,13 +1586,12 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'saule-7', title: 'Išsaugokite projektą' },
       { img: 'saule-8', title: 'Siųskite pasiūlymą', text: 'Toliau viskas kaip su bet kuriuo projektu.' },
     ],
-    verta: ['Žvaigždute kainyne pažymėta įranga siūloma pirmiausia.'],
+    verta: ['Žvaigždute kainyne pažymėta įranga siūloma pirmiausia.', 'Antram pastatui spauskite „Pridėti objektą“ ir pažymėkite „Atskiras pastatas“: jis turės savo įvadą ir suvartojimą.'],
   },
   {
     id: 'sandelys',
     title: 'Pažymėti, kas išvežta',
     trumpai: 'Sandėlininkui ir vairuotojui: medžiagų sąrašas be kainų.',
-    grupe: 'Papildomi moduliai',
     moduliai: ['warehouse'],
     zingsniai: [
       { img: 'k-tel-meniu-saule', title: 'Atidarykite meniu' },
@@ -1248,7 +1605,6 @@ export const instrukcijos: Instrukcija[] = [
     id: 'ataskaita',
     title: 'Parašyti dienos ataskaitą iš objekto',
     trumpai: 'Kas padaryta ir kas liko – per minutę iš telefono.',
-    grupe: 'Papildomi moduliai',
     moduliai: ['chat'],
     zingsniai: [
       { img: 'k-tel-meniu-tomas', title: 'Atidarykite meniu' },
@@ -1262,5 +1618,209 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'ataskaita-6', title: 'Išsaugokite' },
       { img: 'ataskaita-7', title: 'Ataskaitą mato visi pokalbio nariai', text: 'Peržiūrėjęs vadovas uždeda varnelę.' },
     ],
+  },
+
+  // ——— Užklausos ir chatas
+  {
+    id: 'kanalu-uzklausos',
+    title: 'Atsakyti į užklausas iš visų kanalų',
+    trumpai: 'Paštas, „Facebook“, „Messenger“ ir tinklapio pokalbis viename sąraše.',
+    moduliai: ['inbox'],
+    zingsniai: [
+      meniuUzklausos,
+      { img: 'i-kanalu-uzklausos-1', title: 'Pasirinkite kanalą', text: '„Leadai“ yra „Facebook“ reklamos formos. Atsakymas klientui išsiunčiamas ten, kur jis parašė.' },
+      { img: 'i-kanalu-uzklausos-2', title: 'Atidarykite užklausą' },
+      { img: 'i-kanalu-uzklausos-3', title: 'Pakeiskite būseną ir atsakingą', text: 'Atsakingą žmogų keičia administratorius. Tas pats klientas vėliau atitenka tam pačiam žmogui.' },
+      { img: 'i-kanalu-uzklausos-4', title: 'Pasižymėkite, kas svarbu', text: 'Pastabas mato tik jūsų žmonės.' },
+      { img: 'i-kanalu-uzklausos-5', title: 'Parašykite atsakymą' },
+      { img: 'i-kanalu-uzklausos-6', title: 'Baigę paspauskite varnelę', text: 'Užklausa paslepiama. Klientui vėl parašius, ji grįžta į sąrašą pati.' },
+    ],
+    verta: ['Užklausa ištrinama praėjus 30 dienų po paskutinės žinutės.', 'Užrašas „Šis klientas taip pat rašė“ parodo to paties žmogaus užklausas kituose kanaluose.'],
+  },
+  {
+    id: 'persiusti-laiska',
+    title: 'Persiųsti laišką buhalterei',
+    trumpai: 'Sąskaita atėjo į bendrą paštą? Persiunčiate kartu su priedais.',
+    moduliai: ['inbox'],
+    zingsniai: [
+      meniuUzklausos,
+      { img: 'i-persiusti-laiska-1', title: 'Atidarykite laišką', text: 'Pavyzdžiui, tiekėjo sąskaitą, atėjusią į bendrą paštą.' },
+      { img: 'i-persiusti-laiska-2', title: 'Po laišku spauskite „Persiųsti“' },
+      { img: 'i-persiusti-laiska-3', title: 'Įrašykite, kam siunčiate', text: 'Dažniausią gavėją galima įrašyti nustatymuose, tada jis bus įrašytas iš karto.' },
+      { img: 'i-persiusti-laiska-4', title: 'Spauskite „Persiųsti“', text: 'Priedai persiunčiami kartu. Klientui ar tiekėjui niekas nesiunčiama.' },
+    ],
+  },
+  {
+    id: 'uzklausu-pastas',
+    title: 'Rinkti laiškus į užklausas',
+    trumpai: 'Bendras įmonės paštas, savo būsenos ir laiškų parašas.',
+    moduliai: ['inbox', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-uzklausos', title: 'Kairėje spauskite „Užklausos“' },
+      { img: 'i-uzklausu-pastas-1', title: 'Įjunkite laiškų rinkimą', text: 'Renkami tik nauji bendro įmonės pašto laiškai. Pašto adresas įrašomas nustatymų skiltyje „Paštas“.' },
+      { img: 'i-uzklausu-pastas-2', title: 'Pridėkite savo būsenas', text: 'Po vieną eilutėje, pavyzdžiui, „Laukiama kliento“. „Nauja“ ir „Atsakyta“ jau yra.' },
+      { img: 'i-uzklausu-pastas-3', title: 'Užpildykite parašą', text: 'Pavadinimas ir darbo laikas atsiras kiekvieno atsakymo pabaigoje.' },
+      { img: 'i-uzklausu-pastas-4', title: 'Spauskite „Išsaugoti“', text: 'Laiškai tikrinami kas minutę. Pašte perskaitytas ar ištrintas laiškas pasikeičia ir čia.' },
+    ],
+  },
+  {
+    id: 'facebook-prijungti',
+    title: 'Prijungti „Facebook“ ir „Messenger“',
+    trumpai: 'Reklamos formos, komentarai ir žinutės ateis į užklausas.',
+    moduliai: ['inbox', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-uzklausos', title: 'Kairėje spauskite „Užklausos“' },
+      { img: 'i-facebook-prijungti-1', title: 'Nukopijuokite adresą į „Meta“ programą', text: '„Meta“ kūrėjų puslapyje: „Webhooks“, tada „Page“. Pažymėkite „leadgen“, „messages“, „message_echoes“ ir „feed“.' },
+      { img: 'i-facebook-prijungti-2', title: 'Įrašykite „Meta“ programos raktus', text: 'Juos rasite toje pačioje „Meta“ programoje. Patikros žodį sugalvokite patys ir įrašykite abiejose vietose.' },
+      { img: 'i-facebook-prijungti-3', title: 'Spauskite „Išsaugoti“', text: 'Raktai saugomi užšifruoti ir nebeparodomi. Po pirmos užklausos virš laukų atsiras jos laikas.' },
+    ],
+    verta: ['Atliekama vieną kartą. Jei su „Meta“ programa dirbti neteko, prijungsiu aš.'],
+  },
+  {
+    id: 'pokalbis-tinklapyje',
+    title: 'Įdėti pokalbį į tinklapį',
+    trumpai: 'Lankytojas parašo tinklapyje, o jūs atsakote iš užklausų.',
+    moduliai: ['inbox', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-uzklausos', title: 'Kairėje spauskite „Užklausos“' },
+      { img: 'i-pokalbis-tinklapyje-1', title: 'Nukopijuokite eilutę', text: 'Ją tinklapio kūrėjas įdeda į puslapio kodą prieš „</body>“.' },
+      { img: 'i-pokalbis-tinklapyje-2', title: 'Įrašykite tinklapio adresą', text: 'Pokalbiai priimami tik iš čia įrašytų adresų. Palikus tuščią, tinka įmonės tinklapis.' },
+      { img: 'i-pokalbis-tinklapyje-3', title: 'Parinkite pasisveikinimą ir spalvą' },
+      { img: 'i-pokalbis-tinklapyje-4', title: 'Spauskite „Išsaugoti“', text: 'Lankytojų žinutės atsiras „Užklausose“, skirtuke „Tinklapio chatas“.' },
+    ],
+  },
+  {
+    id: 'svetaines-forma',
+    title: 'Prijungti tinklapio užklausų formą',
+    trumpai: 'Raktas, su kuriuo forma siunčia užklausas į sistemą.',
+    moduliai: ['inquiries', 'nustatymai'],
+    zingsniai: [
+      { img: 'ks-admin-nustatymai', title: 'Atidarykite nustatymus', text: 'Meniu viršuje spauskite „Admin“, tada „Nustatymai“. Šį meniu mato tik administratorius.' },
+      { img: 'ks-nust-uzklausos', title: 'Kairėje spauskite „Užklausos“' },
+      { img: 'i-svetaines-forma-1', title: 'Spauskite „Sukurti raktą“', text: 'Su raktu tinklapio užklausų forma siunčia žinutes tiesiai į „Užklausas“.' },
+      { img: 'i-svetaines-forma-2', title: 'Nukopijuokite raktą', text: 'Jis parodomas tik vieną kartą. Pametus tenka sukurti naują.' },
+      { img: 'i-svetaines-forma-3', title: 'Perduokite raktą tinklapio kūrėjui', text: 'Kūrėjui skirtas pavyzdys yra čia pat. Mūsų kurtuose tinklapiuose forma jau prijungta.' },
+    ],
+  },
+  {
+    id: 'pokalbis',
+    title: 'Parašyti kolegai arba grupei',
+    trumpai: 'Pokalbis dviese arba grupė vienam objektui.',
+    moduliai: ['chat'],
+    zingsniai: [
+      { img: 'k-meniu-chatas', title: 'Meniu viršuje spauskite „Chatas“', text: 'Pirmas visada yra bendras visų darbuotojų pokalbis. Skaičius prie žodžio „Chatas“ rodo neperskaitytas žinutes.' },
+      { img: 'i-pokalbis-1', title: 'Spauskite „Naujas pokalbis“', text: 'Jei su žmogumi jau kalbėjotės, tiesiog pasirinkite jį sąraše.' },
+      { img: 'i-pokalbis-2', title: 'Pažymėkite, su kuo kalbėsite', text: 'Vienas žmogus – pokalbis dviese, keli – grupė. Grupei galite duoti pavadinimą.' },
+      { img: 'i-pokalbis-3', title: 'Spauskite „Kurti“' },
+      { img: 'i-pokalbis-4', title: 'Parašykite ir išsiųskite', text: 'Kompiuteryje užtenka „Enter“. Kairėje esantis paveikslėlio ženklas prideda nuotraukų.' },
+      { img: 'i-pokalbis-5', title: 'Atsakymai ateina iškart', text: 'Pokalbį mato tik jo nariai. Senesnės nei pusės metų žinutės ištrinamos savaime.' },
+    ],
+  },
+  {
+    id: 'problema',
+    title: 'Pranešti apie problemą iš objekto',
+    trumpai: 'Trūksta stulpų ar netinka matmuo? Biuras sužino iš karto.',
+    moduliai: ['chat'],
+    zingsniai: [
+      { img: 'i-problema-1', title: 'Telefone atidarykite „Chatas“ ir pasirinkite pokalbį', text: 'Problemą geriausia rašyti ten, kur ją pamatys visi, kam reikia.' },
+      { img: 'i-problema-2', title: 'Viršuje spauskite „Įrašai“', text: 'Įrašas nepasimeta tarp žinučių: jis lieka sąraše, kol kas nors pažymi, kad išspręsta.' },
+      { img: 'i-problema-3', title: 'Spauskite „Naujas įrašas“' },
+      { img: 'i-problema-4', title: 'Pasirinkite, kas tai', text: '„Problema“, „Patikslinimas“, „Informacija“ arba „Dienos ataskaita“.' },
+      { img: 'i-problema-5', title: 'Nurodykite objektą', text: 'Jei objektas yra jūsų grafike, jis bus pasiūlytas. Jei ne, įrašykite adresą ranka.' },
+      { img: 'i-problema-6', title: 'Aprašykite ir nufotografuokite' },
+      { img: 'i-problema-7', title: 'Spauskite „Išsaugoti“', text: 'Pokalbio nariai iškart gauna pranešimą. Neišsaugotas tekstas nedingsta, jį rasite sugrįžę.' },
+      { img: 'i-problema-8', title: 'Išspręsta? Uždėkite varnelę', text: 'Tai gali padaryti bet kuris pokalbio narys. Matysis, kas ir kada pažymėjo.' },
+    ],
+  },
+
+  // ——— Kita
+  {
+    id: 'dokumentu-sarasai',
+    title: 'Rasti sąskaitą arba sutartį',
+    trumpai: 'Visų projektų dokumentai vienoje vietoje.',
+    moduliai: ['invoices', 'contracts'],
+    zingsniai: [
+      { img: 'k-kita-saskaitos', title: 'Atidarykite „Sąskaitos“', text: 'Meniu viršuje spauskite „Kita“, tada „Sąskaitos“.' },
+      { img: 'i-dokumentu-sarasai-1', title: 'Matote visų projektų sąskaitas', text: 'Naujausios viršuje. Paspaudus užsakymą atsidaro jo projektas.' },
+      { img: 'i-dokumentu-sarasai-2', title: 'Ieškokite pagal numerį, klientą arba adresą' },
+      { img: 'i-dokumentu-sarasai-3', title: 'Atsidarykite PDF' },
+      { img: 'i-dokumentu-sarasai-4', title: 'Labai senas galima ištrinti visas iš karto' },
+      { img: 'i-dokumentu-sarasai-5', title: 'Nurodykite, kelių metų senumo trinti', text: 'Pagal įstatymą sutartis ir sąskaitas reikia saugoti 10 metų. Ištrintų sugrąžinti nebegalima.' },
+      { img: 'i-dokumentu-sarasai-6', title: 'Sutarčių sąrašas veikia taip pat', text: 'Meniu „Kita“ pasirinkite „Sutartys“. Būsena rodo, ar sutartis jau išsiųsta klientui.' },
+    ],
+  },
+  {
+    id: 'kainu-puslapis',
+    title: 'Rodyti klientams kainų puslapį',
+    trumpai: 'Viešas kainoraštis, kuris atsinaujina kartu su kainynu.',
+    moduliai: ['pricelist'],
+    zingsniai: [
+      { img: 'i-kainu-puslapis-1', title: 'Atidarykite kainų puslapį', text: 'Naršyklėje prie savo sistemos adreso prirašykite „/tvoros“. Tvorų didmenai – „/didmena“, žaliuzėms – „/zaliuzes“.' },
+      { img: 'i-kainu-puslapis-2', title: 'Klientas mato kiekvienos tvoros kainą', text: 'Su PVM ir be PVM. Kainos ateina iš jūsų kainyno: pakeitus ten, pasikeičia ir čia.' },
+    ],
+  },
+  {
+    id: 'partneriai',
+    title: 'Priimti kitų įmonių užsakymus',
+    trumpai: 'Partneris tvoras užsako iš savo sistemos, o jūs jas matote gamyboje.',
+    moduliai: ['partners', 'nustatymai'],
+    zingsniai: [
+      adminNustatymai,
+      { img: 'k-nust-partneriai', title: 'Kairėje spauskite „Partneriai“' },
+      { img: 'i-partneriai-1', title: 'Įrašykite partnerio pavadinimą ir spauskite „Sukurti raktą“', text: 'Partneris – kita įmonė, kuri tvoras užsakys tiesiai iš savo sistemos.' },
+      { img: 'i-partneriai-2', title: 'Nukopijuokite raktą ir perduokite partneriui', text: 'Raktas parodomas tik vieną kartą. Partneris jį įsirašo savo sistemos nustatymuose.' },
+      { img: 'i-partneriai-3', title: 'Prireikus partnerį išjunkite', text: 'Jo užsakymai nebebus priimami. Pametus raktą, spauskite „Naujas raktas“: senasis nustoja veikti.' },
+    ],
+  },
+  {
+    id: 'pasiulymai',
+    title: 'Siųsti pasiūlymus potencialiems klientams',
+    trumpai: 'Kontaktų sąrašas ir vienas laiškas visiems, kam jis įdomus.',
+    moduliai: ['leads'],
+    zingsniai: [
+      { img: 'k-kita-pasiulymai', title: 'Atidarykite „Pasiūlymai“', text: 'Meniu viršuje spauskite „Kita“, tada „Pasiūlymai“.' },
+      { img: 'i-pasiulymai-1', title: 'Spauskite „Potencialūs klientai“', text: 'Čia laikomi žmonės ir įmonės, kurie dar nieko neužsakė.' },
+      { img: 'i-pasiulymai-2', title: 'Spauskite „Naujas klientas“' },
+      { img: 'i-pasiulymai-3', title: 'Įrašykite kontaktus', text: 'Statusas ir komentaras padės prisiminti, kuo žmogus domėjosi.' },
+      { img: 'i-pasiulymai-4', title: 'Kai turite ką pasiūlyti, spauskite „Siųsti pasiūlymą“' },
+      { img: 'i-pasiulymai-5', title: 'Parašykite laišką ir pridėkite failus' },
+      { img: 'i-pasiulymai-6', title: 'Pažymėkite gavėjus', text: 'Paspauskite klientus, kuriems siųsite. Galima susiaurinti pagal statusą ir pažymėti visus iš karto.' },
+      { img: 'i-pasiulymai-7', title: 'Spauskite „Siųsti pasiūlymą“', text: 'Kiekvienas gauna atskirą laišką ir kitų gavėjų nemato. Laiške yra nuoroda, kuria galima atsisakyti laiškų.' },
+    ],
+    verta: ['Atsisakiusiam klientui laiškai nebesiunčiami, o įrašyti jo iš naujo nebeleidžiama.'],
+  },
+  {
+    id: 'saules-kainos',
+    title: 'Suvesti saulės elektrinių kainyną',
+    trumpai: 'Moduliai, inverteriai ir kaupikliai, iš kurių renkasi skaičiuoklė.',
+    moduliai: ['solar'],
+    zingsniai: [
+      { img: 'ks-kita-kainos', title: 'Atidarykite „Kainos“', text: 'Meniu viršuje spauskite „Kita“, tada „Kainos“.' },
+      { img: 'i-saules-kainos-1', title: 'Spauskite „Naujas produktas“' },
+      { img: 'i-saules-kainos-2', title: 'Įrašykite pavadinimą ir kategoriją', text: 'Pavadinime parašykite galią ir fazes: iš jo skaičiuoklė supranta, kam prekė tinka.' },
+      { img: 'i-saules-kainos-3', title: 'Įrašykite kainas', text: 'Vietoj jų galima įrašyti maržą ir spausti „Skaičiuoti“.' },
+      { img: 'i-saules-kainos-4', title: 'Patikrinkite, ar rašo „tinka“', text: 'Jei ne, čia pat nurodyta, ko trūksta, pavyzdžiui, galios ar įtampos.' },
+      { img: 'i-saules-kainos-5', title: 'Išsaugokite' },
+      { img: 'i-saules-kainos-6', title: 'Žvaigždute pažymėkite, ką siūlote dažniausiai', text: 'Tokią prekę skaičiuoklė renkasi pirmiausia.' },
+    ],
+  },
+  {
+    id: 'facebook-irasai',
+    title: 'Paruošti „Facebook“ įrašą su DI',
+    trumpai: 'DI pasiūlo kelis variantus, o jūs pasirenkate ir paskelbiate.',
+    moduliai: ['fbposts'],
+    zingsniai: [
+      { img: 'k-kita-facebook-irasai', title: 'Atidarykite „Facebook įrašai“', text: 'Meniu viršuje spauskite „Kita“, tada „Facebook įrašai“.' },
+      { img: 'i-facebook-irasai-1', title: 'Spauskite „Generuoti įrašus“' },
+      { img: 'i-facebook-irasai-2', title: 'Įkelkite nuotraukas ir parašykite temą', text: 'Abu nebūtini. Be nuotraukų DI pats parenka iš „Google Drive“, be temos – sugalvoja ją pats.' },
+      { img: 'i-facebook-irasai-3', title: 'Spauskite „Generuoti įrašus“', text: 'Užtrunka kelias minutes. Langą galima uždaryti.' },
+      { img: 'i-facebook-irasai-4', title: 'Paspauskite geriausią variantą', text: 'Kiekvienas turi savo paveikslėlį ir tekstą.' },
+      { img: 'i-facebook-irasai-5', title: 'Jei reikia, pataisykite', text: 'Tekstą galima keisti ranka, o nuotrauką ar šabloną DI pakeis atskirai.' },
+      { img: 'i-facebook-irasai-6', title: 'Spauskite „Paskelbti“ ir patvirtinkite', text: 'Tik tada įrašas atsiranda įmonės „Facebook“ puslapyje. „Išsaugoti vėlesniam“ palieka jį kitam kartui.' },
+    ],
+    verta: ['Be jūsų niekas nepaskelbiama.', 'Nepaskelbti variantai ištrinami po 30 dienų, išsaugoti vėlesniam lieka.'],
   },
 ]

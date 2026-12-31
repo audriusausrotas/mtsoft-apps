@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { projektai } from '~/duomenys/projektai'
 
-usePuslapis('Projektai – Audrius Aušrotas', 'InoSoft, MTSoft, SVSoft, VTSoft, STSoft, dirbtinio intelekto pardavėjas, įmonių tinklapiai ir programėlė su lazeriniu matuokliu.')
+usePuslapis('Projektai – Audrius Aušrotas', 'InoSoft, MTSoft, SVSoft, VTSoft, STSoft, SolarPlan, programėlė telefone, dirbtinio intelekto pardavėjas ir įmonių tinklapiai.')
 const fonai = ['bg-sky', 'bg-light', 'bg-peach']
 const suVaizdu = (item: (typeof projektai)[number]) => Boolean(item.image || item.telefonai || item.nuorodos?.some(({ image }) => image))
 </script>
