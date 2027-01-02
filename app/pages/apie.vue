@@ -20,14 +20,14 @@ const skirtumai = [
 <template>
   <div>
     <header class="bg-[linear-gradient(var(--color-sky),#fff)] pt-32 pb-14 sm:pt-40 sm:pb-20">
-      <div class="wrap grid gap-x-20 gap-y-8 lg:grid-cols-[auto_1fr] lg:items-end">
-        <div>
-          <h1 class="didelis lg:whitespace-nowrap">Kuriu sistemas, <br>kurios taupo laiką</h1>
-          <p class="mt-6 max-w-xl text-2xl leading-snug text-balance font-semibold tracking-tight">Esu Audrius Aušrotas. <br>Darbą, kuris kasdien kartojasi ir atima valandas, paverčiu vienu mygtuko paspaudimu.</p>
-        </div>
-        <div class="max-w-xl space-y-4 text-lg text-onsky">
-          <p>Nesvarbu, kuo užsiimate. Jei darbas kartojasi ir turi savo taisykles, jį galima automatizuoti.</p>
-          <p>Pirmą įrankį susikūriau sau, kad palengvinčiau savo darbą. Jis išaugo į sistemą InoSoft. Pats kasdien su ja dirbu, todėl matau, ką dar galima supaprastinti.</p>
+      <div class="wrap">
+        <h1 class="didelis">Kuriu sistemas, <br>kurios taupo laiką</h1>
+        <div class="mt-8 grid gap-x-16 gap-y-6 sm:mt-10 lg:grid-cols-2">
+          <p class="max-w-xl text-2xl leading-snug text-balance font-semibold tracking-tight">Esu Audrius Aušrotas. <br>Darbą, kuris kasdien kartojasi ir atima valandas, paverčiu vienu mygtuko paspaudimu.</p>
+          <div class="max-w-xl space-y-4 text-lg text-onsky">
+            <p>Nesvarbu, kuo užsiimate. Jei darbas kartojasi ir turi savo taisykles, jį galima automatizuoti.</p>
+            <p>Pirmą įrankį susikūriau sau, kad palengvinčiau savo darbą. Jis išaugo į sistemą InoSoft. Pats kasdien su ja dirbu, todėl matau, ką dar galima supaprastinti.</p>
+          </div>
         </div>
       </div>
     </header>
@@ -55,7 +55,7 @@ const skirtumai = [
     </section>
 
     <section class="wrap pt-10">
-      <p class="max-w-[70ch] text-mute">Programuoju su TypeScript, Vue, Nuxt, Go ir PostgreSQL. Dirbtiniam intelektui naudoju „Claude“ ir „OpenAI“, telefonams – Capacitor.</p>
+      <p class="max-w-[70ch] text-mute">Programuoju su TypeScript, Vue, Nuxt, React, Next.js ir Go. Duomenims naudoju PostgreSQL ir MongoDB, dirbtiniam intelektui – „Claude“ ir „OpenAI“, telefonams – Capacitor.</p>
       <p class="mt-6 flex flex-wrap gap-x-8 gap-y-3"><NuxtLink to="/projektai" class="nuoroda">Mano projektai</NuxtLink><a :href="as.linkedin" target="_blank" rel="noopener" class="nuoroda">LinkedIn</a></p>
     </section>
   </div>

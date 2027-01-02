@@ -18,7 +18,7 @@ export interface Modulis {
 // Tvarka – kaip vyksta darbas, dirbtinis intelektas paskutinis
 // `img` – vaizdas prie pirmo grupės modulio, jei netinka paties modulio nuotrauka
 export const moduliuGrupes: { title: string; text: string; ids: string[]; img?: string }[] = [
-  { title: 'Projektai ir klientai', text: 'Kas užsakė, kur objektas ir kuriame etape darbai.', ids: ['projects', 'clients', 'inquiries', 'files'] },
+  { title: 'Projektai ir klientai', text: 'Kas užsakė, kur objektas ir kuriame etape darbai.', ids: ['projects', 'clients', 'files'] },
   { title: 'Sąmatos ir pasiūlymai', text: 'Nuo matmenų iki kliento patvirtinimo.', ids: ['calculator', 'gatecards', 'laser', 'lasernotes', 'offers', 'reminders', 'pricelist'], img: 't-samata' },
   { title: 'Dokumentai', text: 'Užpildomi iš projekto, nieko nereikia perrašyti.', ids: ['contracts', 'invoices', 'acts', 'warranties', 'accountant'] },
   { title: 'Grafikas ir medžiagos', text: 'Kas kada dirba ir kokių medžiagų tam reikia.', ids: ['schedule', 'orders', 'suppliers'] },
@@ -55,19 +55,6 @@ export const moduliai: Modulis[] = [
     savaime: ['Tas pats el. paštas du kartus neįrašomas', 'Jei du žmonės taiso tą patį klientą, niekieno pakeitimai nedingsta'],
     nedaro: 'Sąrašo iš „Excel“ failo įkelti dar negalima.',
     img: 'm-klientai',
-  },
-  {
-    id: 'inquiries',
-    title: 'Klientų užklausos',
-    trumpai: 'Užklausos iš tinklapio ir telefono viename sąraše.',
-    kam: 'Vadybininkams, kad niekas neliktų neatsakyta. Užklausa ateina iš tinklapio formos arba ją užrašote po skambučio.',
-    aprasymas: 'Užklausos iš tinklapio formos atkeliauja pačios, o po skambučio jas užrašote ranka. Matote, kas kreipėsi, kas už užklausą atsakingas ir ar klientui jau atsakyta. Atsakote tiesiai iš sąrašo, kolegai paliekate pastabą, o susitarę užklausą paverčiate projektu su jau įrašytais kliento duomenimis.',
-    gali: ['Matyti, kas kreipėsi, kas už tai atsakingas ir kas jau atsakyta', 'Atsakyti klientui tiesiai iš užklausos: laiškas išeina jūsų adresu', 'Palikti pastabą kolegai, kurios klientas nemato', 'Vienu mygtuku sukurti projektą su jau įrašytu klientu', 'Filtruoti pagal būseną ir atsakingą, tvarkyti kelias iš karto'],
-    savaime: ['Atėjus užklausai iš tinklapio vadovai gauna pranešimą', 'Parodomos ankstesnės to paties žmogaus užklausos pagal telefoną ar el. paštą', 'Atsakius užklausa priskiriama atsakiusiam', 'Po 12 mėnesių tylos užklausa su asmens duomenimis ištrinama'],
-    nustatoma: ['Raktas, kuriuo jūsų tinklapis siunčia užklausas'],
-    nedaro: 'Kliento atsakymas į jūsų laišką ateina į jūsų paštą, ne atgal į užklausą. Tam yra modulis „Užklausos iš visų kanalų“.',
-    img: 'uzklausa-3',
-    reikia: ['projects'],
   },
   {
     id: 'files',

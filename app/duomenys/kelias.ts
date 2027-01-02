@@ -1,7 +1,7 @@
 // Vieno užsakymo kelias puslapyje „Apie InoSoft“: etapai ir jų žingsniai su nuotraukomis
 export const etapai = [
   { id: 'pasiulymas', title: 'Pasiūlymas', trumpai: 'Nuo skambučio iki kliento patvirtinimo', zingsniai: [
-    { img: 'uzklausa-3', title: 'Klientas susisiekia', text: 'Paskambina, parašo arba užpildo formą tinklapyje. Užklausa lieka sistemoje ir vienu mygtuko paspaudimu tampa projektu.' },
+    { img: 'k-naujas-projektas', title: 'Klientas susisiekia', text: 'Paskambina arba parašo, o jūs iš karto sukuriate projektą ir toliau dirbate jame.' },
     { img: 'samata-8', title: 'Paskaičiuojate per kelias sekundes', text: 'Įvedate ilgį, aukštį ir vartus. Medžiagas, darbus, savikainą ir pelną suskaičiuoja sistema.' },
     { img: 'i-siusti-4-langas', title: 'Išsiunčiate dar nebaigę pokalbio', text: 'Vienas mygtuko paspaudimas, ir pasiūlymas jau kliento pašte.' },
     { img: 'klientas-2', title: 'Klientas patvirtina', text: 'Pasiūlymą atsidaro telefone ar kompiuteryje, prisijungti nereikia. Peržiūri ir pats jį patvirtina, skambinti ar rašyti nebereikia.' },

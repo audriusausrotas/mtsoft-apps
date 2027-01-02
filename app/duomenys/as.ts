@@ -1,7 +1,7 @@
 // Kontaktai ir nuorodos – visame puslapyje iš čia
 export const as = {
   vardas: 'Audrius Aušrotas',
-  pastas: 'audrius.ausrotas@gmail.com',
+  pastas: 'info@inosoft.lt',
   telefonas: '+370 601 43755',
   linkedin: 'https://www.linkedin.com/in/audrius-ausrotas/',
 }

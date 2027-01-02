@@ -9,8 +9,8 @@ const suVaizdu = (item: (typeof projektai)[number]) => Boolean(item.image || ite
 <template>
   <div>
     <header class="wrap pt-32 pb-14 sm:pt-40">
-      <h1 class="didelis max-w-[13ch]">Projektai, kurie dirba kasdien</h1>
-      <p class="ivadas mt-6">Nuo pirmo pokalbio iki kodo juos dariau vienas: klausiausi žmonių, projektavau, programavau ir prižiūriu.</p>
+      <h1 class="didelis max-w-[13ch]">Sistemos, pritaikytos darbui</h1>
+      <p class="ivadas mt-6">Ne darbas derinamas prie programos, o&nbsp;programa prie darbo.</p>
     </header>
     <div class="wrap space-y-24 sm:space-y-32">
       <article v-for="(item, n) in projektai" :id="item.id" :key="item.id" :class="['grid scroll-mt-28 items-center gap-x-14 gap-y-8', suVaizdu(item) ? 'lg:grid-cols-[1fr_1.35fr]' : 'lg:grid-cols-[1.35fr_1fr]']">

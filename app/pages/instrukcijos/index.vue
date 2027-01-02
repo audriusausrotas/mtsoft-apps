@@ -14,9 +14,9 @@ const rasta = computed(() =>
   <div>
     <header class="bg-[linear-gradient(var(--color-sky),#fff)] pt-32 pb-10 sm:pt-40">
       <div class="wrap">
-        <h1 class="didelis max-w-[12ch]">Ką norite padaryti?</h1>
+        <h1 class="didelis">Ką norite padaryti?</h1>
         <p class="ivadas mt-6">Kiekvienas žingsnis – su paveikslėliu, kuriame pažymėta, kur spausti.</p>
-        <Laukas v-model="ieskoma" label="Ieškoti instrukcijos" placeholder="Ieškoti: nuolaida, brigada…" class="mt-9" />
+        <Laukas v-model="ieskoma" label="Ieškoti instrukcijos" placeholder="Ieškoti: nuolaida, brigada…" class="mt-9 max-w-none! [&_input]:min-h-16 [&_input]:bg-white! [&_input]:text-lg [&_input:not(:focus)]:shadow-[0_10px_30px_-12px_rgb(11_26_59/0.28)]" />
       </div>
     </header>
     <div class="min-h-[70dvh]">

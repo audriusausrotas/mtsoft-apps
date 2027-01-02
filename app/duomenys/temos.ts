@@ -69,8 +69,8 @@ export const temos: Tema[] = [
   {
     id: 'uzklausos', title: 'Užklausos ir chatas', trumpai: 'Klientų užklausos, DI atsakymai, „Facebook“ ir žinutės kolegoms.', img: 'ataskaita-3',
     dalys: [
-      { title: 'Užklausos', punktai: ['uzklausa', 'kanalu-uzklausos', 'di-atsakymas', 'persiusti-laiska'] },
-      { title: 'Kanalų prijungimas', punktai: ['svetaines-forma', 'uzklausu-pastas', 'facebook-prijungti', 'pokalbis-tinklapyje', 'di-ijungti'] },
+      { title: 'Užklausos', punktai: ['kanalu-uzklausos', 'di-atsakymas', 'persiusti-laiska'] },
+      { title: 'Kanalų prijungimas', punktai: ['uzklausu-pastas', 'facebook-prijungti', 'pokalbis-tinklapyje', 'di-ijungti'] },
       { title: '„Facebook“ įrašai', punktai: ['facebook-irasai', 'facebook-nustatymai'] },
       { title: 'Chatas', punktai: ['pokalbis', 'problema', 'ataskaita'] },
     ],

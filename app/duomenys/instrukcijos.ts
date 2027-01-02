@@ -911,15 +911,19 @@ export const instrukcijos: Instrukcija[] = [
   },
   {
     id: 'tvoros-taisykles',
-    title: 'Nustatyti, kaip detalės patenka į pasiūlymą',
-    trumpai: 'Kad perskaičiuojant pagal gamybą kiekviena detalė atsidurtų savo eilutėje.',
+    title: 'Susieti gamybos detales su pasiūlymo eilutėmis',
+    trumpai: 'Kad „Perskaičiuoti pagal gamybą“ žinotų, prie kurios pasiūlymo eilutės skaičiuoti kiekvieną detalę.',
     moduliai: ['fenceproduction', 'nustatymai'],
     zingsniai: [
       adminNustatymai,
       { img: 'tg-taisykles-1', title: 'Kairėje spauskite „Tvorų gamyba“' },
-      { img: 'tg-taisykles-2', title: 'Spauskite „Pridėti detalę“', text: 'Dažniausios detalės jau surašytos.' },
-      { img: 'tg-taisykles-3', title: 'Įrašykite pavadinimą ir parinkite poziciją', text: 'Pavadinimas turi sutapti su tuo, kurį rašote gamyboje. Uždėjus „Prasideda“, tiks ir ilgesni pavadinimai.' },
+      { img: 'tg-taisykles-2', title: 'Spauskite „Pridėti detalę“', text: 'Dažniausios jau surašytos. Pridėkite tik tas, kurias gamyboje pradėjote naudoti naujai.' },
+      { img: 'tg-taisykles-3', title: 'Įrašykite detalę ir parinkite poziciją', text: 'Pavyzdžiui, „Elka“ gamyboje – tai „Stulpo apkaustas“ pasiūlyme. Pavadinimą rašykite taip, kaip gamyboje. Uždėjus „Prasideda“, tiks ir ilgesni pavadinimai.' },
       { img: 'tg-taisykles-4', title: 'Išsaugokite' },
+    ],
+    verta: [
+      'Koeficientas – iš kiek padauginti detalės metrus: 10 vnt. po 2 m su koeficientu 0,5 pasiūlyme bus 10 m.',
+      'Neįrašytos detalės sistema paklaus perskaičiuojant. Uždėkite „Įsiminti“, ir ji atsiras šiame sąraše.',
     ],
   },
 
@@ -1351,9 +1355,13 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'k-nust-tvoru-nustatymai', title: 'Kairėje spauskite „Tvorų nustatymai“' },
       { img: 'i-skardos-1', title: 'Prie „Skardos“ spauskite „Redaguoti“' },
       { img: 'i-skardos-2', title: 'Įrašykite skardų pavadinimus', text: 'Pavadinimą mato tik darbuotojai. Klientui rašoma „Premium“ arba „Eco“.' },
-      { img: 'i-skardos-3', title: 'Pažymėkite spalvas', text: 'Nieko nepažymėjus galima rinktis visas.' },
+      { img: 'i-skardos-3', title: 'Pažymėkite spalvas', text: 'Nieko nepažymėjus galima rinktis visas. Trūkstamą spalvą pirma įrašykite: „Pasirinkimų laukai“ → „Tvoros spalvos“.' },
       { img: 'i-skardos-4', title: 'Pridėkite kitą skardą arba išsaugokite' },
       { img: 'i-skardos-5', title: 'Pabrangus skardai – „Perskaičiuoti kainas“', text: 'Pirma pakeiskite savikainą skiltyje „Tvoros“. Perrašomos ir ranka pakeistos kainos.' },
+    ],
+    verta: [
+      'Įrašę naują spalvą, patikrinkite kitas skardas: kur nepažymėta nieko, ją bus galima pasirinkti.',
+      'Jei nestandartinė spalva brangesnė, sukurkite atskirą skardą su savo kaina ir pažymėkite tik tą spalvą.',
     ],
   },
   {
@@ -1544,20 +1552,6 @@ export const instrukcijos: Instrukcija[] = [
 
   // ——— Papildomi moduliai
   {
-    id: 'uzklausa',
-    title: 'Užrašyti užklausą ir paversti ją projektu',
-    trumpai: 'Klientas paskambino: užrašote, atsakote ir sukuriate projektą.',
-    moduliai: ['inquiries', 'projects'],
-    zingsniai: [
-      { img: 'k-kita-uzklausos', title: 'Atidarykite „Užklausos“', text: 'Meniu viršuje spauskite „Kita“, tada „Užklausos“.' },
-      { img: 'uzklausa-1', title: 'Spauskite „Nauja užklausa“', text: 'Užklausos iš įmonės tinklapio šiame sąraše atsiranda pačios.' },
-      { img: 'uzklausa-2', title: 'Užrašykite, ko klientas nori', text: 'Reikia bent telefono arba el. pašto. Atsakingas tampa tas, kas užrašė.' },
-      { img: 'uzklausa-3', title: 'Susitarę pažymėkite užklausą ir spauskite „Kurti projektą“', text: 'Užklausa pasirenkama sąraše kairėje. Čia pat galima ir atsakyti klientui, palikti pastabą kolegai ar priskirti užklausą kitam.' },
-      { img: 'uzklausa-4x', title: 'Patikrinkite duomenis', text: 'Klientas jau įrašytas, reikia tik objekto adreso. Projektas ir užklausa lieka susieti.' },
-    ],
-    verta: ['Matote ir ankstesnes to paties žmogaus užklausas pagal jo telefoną ar el. paštą.'],
-  },
-  {
     id: 'lazeris',
     title: 'Suvesti matavimus lazeriu',
     trumpai: 'Matuojate objekte, o skaičiai iš karto virsta sąmatos eilutėmis.',
@@ -1690,19 +1684,6 @@ export const instrukcijos: Instrukcija[] = [
       { img: 'i-pokalbis-tinklapyje-2', title: 'Įrašykite tinklapio adresą', text: 'Pokalbiai priimami tik iš čia įrašytų adresų. Palikus tuščią, tinka įmonės tinklapis.' },
       { img: 'i-pokalbis-tinklapyje-3', title: 'Parinkite pasisveikinimą ir spalvą' },
       { img: 'i-pokalbis-tinklapyje-4', title: 'Spauskite „Išsaugoti“', text: 'Lankytojų žinutės atsiras „Užklausose“, skirtuke „Tinklapio chatas“.' },
-    ],
-  },
-  {
-    id: 'svetaines-forma',
-    title: 'Prijungti tinklapio užklausų formą',
-    trumpai: 'Raktas, su kuriuo forma siunčia užklausas į sistemą.',
-    moduliai: ['inquiries', 'nustatymai'],
-    zingsniai: [
-      { img: 'ks-admin-nustatymai', title: 'Atidarykite nustatymus', text: 'Meniu viršuje spauskite „Admin“, tada „Nustatymai“. Šį meniu mato tik administratorius.' },
-      { img: 'ks-nust-uzklausos', title: 'Kairėje spauskite „Užklausos“' },
-      { img: 'i-svetaines-forma-1', title: 'Spauskite „Sukurti raktą“', text: 'Su raktu tinklapio užklausų forma siunčia žinutes tiesiai į „Užklausas“.' },
-      { img: 'i-svetaines-forma-2', title: 'Nukopijuokite raktą', text: 'Jis parodomas tik vieną kartą. Pametus tenka sukurti naują.' },
-      { img: 'i-svetaines-forma-3', title: 'Perduokite raktą tinklapio kūrėjui', text: 'Kūrėjui skirtas pavyzdys yra čia pat. Mūsų kurtuose tinklapiuose forma jau prijungta.' },
     ],
   },
   {
